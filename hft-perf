@@ -1,0 +1,2 @@
+#!/bin/bash
+python3 performance/hft-perf.py "$@"
