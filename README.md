@@ -17,7 +17,7 @@ Measured wire-to-wire (from `epoll_wait` unblocking on network ingress, through 
 | **Throughput** | `> 5M Ops/sec` | SPSC Wait-Free Lockless Ring Buffers |
 | **Dynamic Allocations** | `0` | Strictly Boot-Time `SlabAllocator` |
 
-*For exact measurement methodologies and CPU isolation (`isolcpus`, C-States) requirements, see the [Performance Engineering Report](docs/architecture/performance_engineering_report.md).*
+*For exact measurement methodologies and CPU isolation (`isolcpus`, C-States) requirements, see the [Performance Engineering Report](docs/reports_and_reviews/performance_engineering_report.md).*
 
 ---
 
@@ -80,9 +80,9 @@ flowchart TD
 The engine's mechanics are exhaustively documented. Start with the Developer Guide to onboard, and dive into the subsystems to understand the math.
 
 ### Operations & Onboarding
-- [📖 Complete Developer Guide](docs/DEVELOPER_GUIDE.md): Build, Debug, Run, and Contribute.
-- [🛠️ Operations Manual](docs/architecture/operations_manual.md): SRE guidelines, bare-metal provisioning, and EOD snapshotting.
-- [🧪 Testing Handbook](docs/architecture/testing_handbook.md): Chaos engineering, LLVM libFuzzer, and differential testing.
+- [📖 Complete Developer Guide](docs/manuals/DEVELOPER_GUIDE.md): Build, Debug, Run, and Contribute.
+- [🛠️ Operations Manual](docs/manuals/operations_manual.md): SRE guidelines, bare-metal provisioning, and EOD snapshotting.
+- [🧪 Testing Handbook](docs/manuals/testing_handbook.md): Chaos engineering, LLVM libFuzzer, and differential testing.
 
 ### Deep Architectural Dives
 - [🏗️ Master Architecture Document](docs/architecture/master_architecture_document.md): The overarching structural design.
