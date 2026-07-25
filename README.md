@@ -92,8 +92,8 @@ The engine's mechanics are exhaustively documented. Start with the Developer Gui
 
 ### Audits & Audits
 - [⚖️ Architecture Decision Records (ADRs)](docs/architecture/architecture_decision_records.md): The context behind banning exceptions and standard maps.
-- [📊 Performance Engineering Report](docs/architecture/performance_engineering_report.md): Tail-latency HDR histograms and benchmark validation.
-- [🔍 Repository Remediation Report](docs/architecture/remediation_report.md): The ongoing stabilization sprint eradicating legacy standard exceptions.
+- [📊 Performance Engineering Report](docs/reports_and_reviews/performance_engineering_report.md): Tail-latency HDR histograms and benchmark validation.
+- [🔍 Repository Remediation Report](docs/reports_and_reviews/remediation_report.md): The ongoing stabilization sprint eradicating legacy standard exceptions.
 
 ---
 
