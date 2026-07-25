@@ -1,0 +1,20 @@
+name: Differential Verification
+on: [push, pull_request]
+
+jobs:
+  differential_tests:
+    name: Run Differential Tests (Oracle vs Prod)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up C++20 Compiler
+        run: sudo apt-get update && sudo apt-get install -y g++-12
+
+      - name: Build Differential Harness
+        run: |
+          mkdir -p build
+          g++-12 -std=c++20 -O3 core/test_differential.cpp -o build/test_differential
+
+      - name: Execute Differential Verification
+        run: ./build/test_differential 8192

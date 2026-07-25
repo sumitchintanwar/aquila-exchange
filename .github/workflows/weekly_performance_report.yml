@@ -1,0 +1,46 @@
+name: Weekly Performance Dashboard
+
+on:
+  schedule:
+    - cron: '0 6 * * 0' # Run every Sunday at 6:00 AM UTC
+  workflow_dispatch: # Allow manual triggering for regression analysis
+
+jobs:
+  dashboard:
+    name: Generate Interactive Dashboard
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Fetch Historical JSON Artifacts
+      # In a production environment, this step would use the GitHub API or AWS CLI 
+      # to download the accumulated results.json files from the S3 bucket or previous CI runs.
+      # For now, we simulate this by running the benchmark once to generate a payload.
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cmake clang linux-tools-common linux-tools-generic
+        sudo sysctl -w kernel.perf_event_paranoid=-1
+        mkdir build && cd build
+        cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++
+        make bench_suite -j$(nproc)
+        mkdir -p ../performance/reports
+        ./performance/bench_suite --benchmark_out_format=json --benchmark_out=../performance/reports/results.json
+
+    - name: Compile Interactive HTML Dashboard
+      run: |
+        # In a real setup, this would pass multiple JSON files: run1.json run2.json run3.json
+        python3 performance/scripts/generate_dashboard.py performance/reports/results.json --out performance/reports/dashboard.html
+
+    - name: Upload Dashboard Artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: weekly-dashboard
+        path: performance/reports/dashboard.html
+        retention-days: 30

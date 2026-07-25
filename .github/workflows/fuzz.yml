@@ -1,0 +1,28 @@
+name: Fuzz Testing
+on: [push, pull_request]
+
+jobs:
+  fuzz_tests:
+    name: Run LLVM libFuzzer (ASan/UBSan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Clang & libFuzzer
+        run: sudo apt-get update && sudo apt-get install -y clang libfuzzer-12-dev
+
+      - name: Build Framer Fuzzer
+        run: |
+          mkdir -p build/fuzz_corpus_framer
+          clang++ -O2 -std=c++20 -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer core/fuzz_framer.cpp -o build/framer_fuzzer
+
+      - name: Build Engine Fuzzer
+        run: |
+          mkdir -p build/fuzz_corpus_engine
+          clang++ -O2 -std=c++20 -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer core/fuzz_engine.cpp -o build/engine_fuzzer
+
+      - name: Run Framer Fuzzer (Bounded 30 Seconds)
+        run: ./build/framer_fuzzer ./build/fuzz_corpus_framer -max_total_time=30
+
+      - name: Run Engine Fuzzer (Bounded 30 Seconds)
+        run: ./build/engine_fuzzer ./build/fuzz_corpus_engine -max_total_time=30

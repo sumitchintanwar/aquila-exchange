@@ -1,0 +1,20 @@
+name: Deterministic Replay
+on: [push, pull_request]
+
+jobs:
+  replay_tests:
+    name: Run Replay Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up C++20 Compiler
+        run: sudo apt-get update && sudo apt-get install -y g++-12
+
+      - name: Build Replay Harness
+        run: |
+          mkdir -p build
+          g++-12 -std=c++20 -O3 core/test_replay.cpp -o build/test_replay
+
+      - name: Execute Deterministic Replay
+        run: ./build/test_replay

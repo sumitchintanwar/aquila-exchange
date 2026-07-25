@@ -1,0 +1,36 @@
+name: Disaster Recovery Chaos Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  chaos-engineering:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cmake libgtest-dev build-essential python3
+
+    - name: Compile Chaos Suite
+      run: |
+        mkdir -p build && cd build
+        cmake ..
+        make test_chaos_storage test_crash_recovery -j$(nproc)
+
+    - name: Execute Failure Injection Framework
+      run: |
+        cd build
+        ./test_chaos_storage --gtest_output="json:chaos_results.json"
+        ./test_crash_recovery
+
+    - name: Generate Chaos Summary Report
+      if: always()
+      run: |
+        python3 scripts/generate_chaos_report.py build/chaos_results.json > chaos_summary.md
+        cat chaos_summary.md

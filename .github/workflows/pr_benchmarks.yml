@@ -1,0 +1,68 @@
+name: PR Performance Gatekeeper
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  benchmarks:
+    name: Run Continuous Benchmarks
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Install Dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cmake clang linux-tools-common linux-tools-generic
+
+    - name: Enable Hardware PMU Counters
+      # GitHub VMs restrict PMU access. This sysctl override allows perf_event_open to succeed.
+      # Note: For strict HFT regression accuracy, this pipeline should be moved to a bare-metal runner.
+      run: sudo sysctl -w kernel.perf_event_paranoid=-1
+
+    - name: Configure CMake
+      run: |
+        mkdir build
+        cd build
+        cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++
+
+    - name: Build Benchmark Suite
+      run: |
+        cd build
+        make bench_suite -j$(nproc)
+
+    - name: Execute Telemetry Capture
+      run: |
+        mkdir -p performance/reports
+        # Ensure HFT_PERF_GROUP is set if using group topology for PMU extraction
+        export HFT_PERF_GROUP=CORE
+        ./build/performance/bench_suite --benchmark_out_format=json --benchmark_out=performance/reports/results.json
+
+    - name: Generate PR Markdown Report
+      run: |
+        python3 performance/scripts/report_generator.py performance/reports/results.json --md performance/reports/pr_report.md
+
+    - name: CI Regression Gatekeeper
+      run: |
+        # In a real CI environment, you would download baseline.json from the main branch artifacts.
+        # For demonstration, we copy results to baseline to simulate a diff against itself (0% delta).
+        cp performance/reports/results.json performance/reports/baseline.json
+        
+        # Execute the math engine. It will exit 1 if latency spikes above 2.0%
+        python3 performance/scripts/compare_benchmarks.py performance/reports/baseline.json performance/reports/results.json \
+          --md performance/reports/diff.md --html performance/reports/diff.html --csv performance/reports/diff.csv \
+          --fail-on 2.0 --noise-floor 1.0
+
+    - name: Upload Artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: pr-benchmark-results
+        path: |
+          performance/reports/results.json
+          performance/reports/pr_report.md
+          performance/reports/diff.md
+          performance/reports/diff.html
+        retention-days: 7

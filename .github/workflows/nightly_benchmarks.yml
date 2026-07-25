@@ -1,0 +1,52 @@
+name: Nightly Deep Profiling
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # Run daily at 2:00 AM UTC
+  workflow_dispatch: # Allow manual triggering
+
+jobs:
+  flamegraph:
+    name: Generate FlameGraphs & Call Stacks
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Install Dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cmake clang linux-tools-common linux-tools-generic curl git
+
+    - name: Enable Hardware PMU Counters
+      # Required for `perf record` to access stack traces on GitHub shared VMs
+      run: sudo sysctl -w kernel.perf_event_paranoid=-1
+
+    - name: Setup Brendan Gregg FlameGraph Toolkit
+      run: |
+        bash performance/scripts/setup_profiler.sh
+
+    - name: Configure CMake
+      run: |
+        mkdir build
+        cd build
+        cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++
+
+    - name: Build Benchmark Suite
+      run: |
+        cd build
+        make bench_suite -j$(nproc)
+
+    - name: Execute Profiling Pipeline
+      run: |
+        bash performance/scripts/run_profiling.sh
+
+    - name: Upload Profiling Artifacts
+      uses: actions/upload-artifact@v3
+      with:
+        name: nightly-flamegraphs
+        path: |
+          performance/reports/benchmark_flamegraph.svg
+          performance/reports/hotspot_analysis.txt
+        retention-days: 14
