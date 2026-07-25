@@ -34,3 +34,6 @@ compile_commands.json
 
 *.exe
 *.wal
+
+
+soak_wal.bin

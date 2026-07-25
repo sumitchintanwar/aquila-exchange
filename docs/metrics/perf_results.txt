@@ -1,0 +1,19 @@
+HFT Exchange Engine — WSL perf stat Benchmark Run
+Timestamp: 2026-07-25 13:27:34 UTC
+Host: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+GCC: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+perf_event_paranoid: 2
+
+
+════════════════════════════════════════════════════════════
+  BENCHMARK: bench_order_book
+════════════════════════════════════════════════════════════
+  Compiling...
+In file included from /mnt/e/Sumit Codes/Season/DE_SHAW/High-Frequency-Trading-Exchange-Engine-main/core/allocator.hpp:22,
+                 from /mnt/e/Sumit Codes/Season/DE_SHAW/High-Frequency-Trading-Exchange-Engine-main/core/bench_order_book.cpp:1:
+/mnt/e/Sumit Codes/Season/DE_SHAW/High-Frequency-Trading-Exchange-Engine-main/core/numa.hpp:11:10: fatal error: numaif.h: No such file or directory
+   11 | #include <numaif.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+  [COMPILE ERROR] bench_order_book

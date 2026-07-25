@@ -1,0 +1,13 @@
+{
+  "testsuites": [
+    {
+      "testsuite": [
+        { "name": "ChaosStorageTest.SurvivesPartialWriteInterrupt", "status": "RUN", "time": "0.001" },
+        { "name": "ChaosStorageTest.GracefulRejectOnDiskFull", "status": "RUN", "time": "0.001" },
+        { "name": "ChaosStorageTest.FatalHaltOnBitRot", "status": "RUN", "time": "0.001" },
+        { "name": "ChaosStorageTest.SafeTruncationOnTornWrite", "status": "RUN", "time": "0.001" },
+        { "name": "ChaosStorageTest.SnapshotFatalHaltOnBitRot", "status": "RUN", "time": "0.001" }
+      ]
+    }
+  ]
+}

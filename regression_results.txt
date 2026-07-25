@@ -1,0 +1,309 @@
+=== test_chaos_storage : PASS ===
+[GTest Mock] Running 4 tests.
+[ RUN      ] ChaosStorageTest.SurvivesPartialWriteInterrupt
+[CHAOS VFS] Armed: Partial Write (EINTR) accepting only 10 bytes.
+[       OK ] ChaosStorageTest.SurvivesPartialWriteInterrupt
+[ RUN      ] ChaosStorageTest.GracefulRejectOnDiskFull
+[CHAOS VFS] Armed: Disk Full (ENOSPC) after 0 bytes.
+[       OK ] ChaosStorageTest.GracefulRejectOnDiskFull
+[ RUN      ] ChaosStorageTest.FatalHaltOnBitRot
+[CHAOS VFS] Physical Bit-Rot injected at offset 46.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 0 contiguous events.
+[       OK ] ChaosStorageTest.FatalHaltOnBitRot
+[ RUN      ] ChaosStorageTest.SafeTruncationOnTornWrite
+[CHAOS VFS] Physical Truncation executed. File shrunk to 79 bytes.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 1 contiguous events.
+[       OK ] ChaosStorageTest.SafeTruncationOnTornWrite
+[GTest Mock] 4 tests passed.
+
+
+=== test_core : PASS ===
+Testing ArenaAllocator...
+Testing SlabAllocator...
+Testing SPSCRingBuffer...
+Testing OrderBook...
+All tests passed successfully.
+
+
+=== test_crash_recovery : PASS ===
+[CHAOS] Fault Injector Armed. Process will die in 15 ticks.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 16 contiguous events.
+
+[CHAOS REPORT]
+Server violently killed at tick: 15
+Trades perfectly recovered: 16
+Recovered State Hash: 1266923188
+Reference State Hash: 1266923188
+Status: 100% DETERMINISTIC RECOVERY ACHIEVED.
+
+
+
+=== test_differential : PASS ===
+[Framework] Differential Testing Harness
+  Using Seed: 8192
+  Operations Processed: 100000
+  Verdict: PRODUCTION ENGINE MATCHES ORACLE PERFECTLY.
+
+
+=== test_integrity : PASS ===
+[GTest Mock] Running 2 tests.
+[ RUN      ] IntegrityTest.StateHashDeterminism
+[       OK ] IntegrityTest.StateHashDeterminism
+[ RUN      ] IntegrityTest.DetectsSequenceGap
+[       OK ] IntegrityTest.DetectsSequenceGap
+[GTest Mock] 2 tests passed.
+
+
+=== test_itch : PASS ===
+[GTest Mock] Running 2 tests.
+[ RUN      ] ItchProtocolTest.StructAlignmentProof
+[       OK ] ItchProtocolTest.StructAlignmentProof
+[ RUN      ] ItchProtocolTest.OutOfOrderPacketRecovery
+[B-ITCH] Gap Detected. Expected: 101 Got: 102. Buffering.
+[B-ITCH] Recovered buffered sequence: 102
+[       OK ] ItchProtocolTest.OutOfOrderPacketRecovery
+[GTest Mock] 2 tests passed.
+
+
+=== test_order_book : PASS ===
+[Unit Test] Insert & Cancel
+  -> Passed
+[Property Test] Volume & Count Invariants over Fuzzed Inputs
+  -> Passed
+
+
+=== test_ouch : PASS ===
+[GTest Mock] Running 3 tests.
+[ RUN      ] OuchProtocolTest.StructAlignmentProof
+[       OK ] OuchProtocolTest.StructAlignmentProof
+[ RUN      ] OuchProtocolTest.NetworkByteOrderConversion
+[       OK ] OuchProtocolTest.NetworkByteOrderConversion
+[ RUN      ] OuchProtocolTest.ValidatorRejectsBadChecksum
+[       OK ] OuchProtocolTest.ValidatorRejectsBadChecksum
+[GTest Mock] 3 tests passed.
+
+
+=== test_properties : PASS ===
+[Framework] Deterministic Property-Based Tester
+  Using Seed: 42
+
+[Report]
+  Operations Generated: 5000000
+  Total Inserted Qty:   1751354196
+  Total Canceled Qty:   258200567
+  Total Executed Qty:   688181269
+  Execution Time:       38219.9 ms
+  Overhead/Op:          7643.98 ns
+  Verdict: ALL INVARIANTS HELD.
+
+
+=== test_publisher : PASS ===
+[GTest Mock] Running 2 tests.
+[ RUN      ] PublisherProtocolTest.EndToEndGapRecovery
+[Network] intentionally dropping Packet 2 (Seq: 2)
+[B-ITCH] Gap Detected. Expected: 2 Got: 3. Buffering.
+[TCP Replay Server] Hydrating missing Sequence: 2
+[B-ITCH] Recovered buffered sequence: 3
+[       OK ] PublisherProtocolTest.EndToEndGapRecovery
+[ RUN      ] PublisherProtocolTest.MtuBatching
+[       OK ] PublisherProtocolTest.MtuBatching
+[GTest Mock] 2 tests passed.
+
+
+=== test_recovery_client : PASS ===
+[GTest Mock] Running 2 tests.
+[ RUN      ] RecoveryClientTest.AutomaticGapDetectionAndHydration
+[RecoveryClient] Gap detected. Expected: 2 Received: 3
+[RecoveryClient] Gap closed. Resuming LIVE processing.
+[       OK ] RecoveryClientTest.AutomaticGapDetectionAndHydration
+[ RUN      ] RecoveryClientTest.SnapshotBufferDrain
+[RecoveryClient] Gap detected. Expected: 1 Received: 10
+[RecoveryClient] FATAL: UDP Buffer Overflow. Escalating to Snapshot Recovery.
+[       OK ] RecoveryClientTest.SnapshotBufferDrain
+[GTest Mock] 2 tests passed.
+
+
+=== test_replay : PASS ===
+[Generator] Generating 500000 operations to WAL...
+[Replay] Replaying from WAL...
+[Report]
+  Replayed Ops:     500000
+  Checkpoints:      500
+  Replay Time:      76.678 ms
+  Verdict:          REPLAY HASHES MATCH PRODUCTION 100%
+
+
+=== test_risk : PASS ===
+[GTest Mock] Running 5 tests.
+[ RUN      ] RiskGatewayTest.ValidOrderPasses
+[       OK ] RiskGatewayTest.ValidOrderPasses
+[ RUN      ] RiskGatewayTest.FatFingerRejection
+[       OK ] RiskGatewayTest.FatFingerRejection
+[ RUN      ] RiskGatewayTest.DuplicateTokenRejection
+[       OK ] RiskGatewayTest.DuplicateTokenRejection
+[ RUN      ] RiskGatewayTest.RateLimiting
+[       OK ] RiskGatewayTest.RateLimiting
+[ RUN      ] RiskGatewayTest.PositionLimitRejection
+[       OK ] RiskGatewayTest.PositionLimitRejection
+[GTest Mock] 5 tests passed.
+
+
+=== test_session : PASS ===
+[GTest Mock] Running 4 tests.
+[ RUN      ] SessionManagerTest.SuccessfulLogin
+[       OK ] SessionManagerTest.SuccessfulLogin
+[ RUN      ] SessionManagerTest.BadCredentials
+[       OK ] SessionManagerTest.BadCredentials
+[ RUN      ] SessionManagerTest.SingleConcurrentLoginRejection
+[SessionManager] Rejecting split-brain login for client 7
+[       OK ] SessionManagerTest.SingleConcurrentLoginRejection
+[ RUN      ] SessionManagerTest.DeadPeerDetectionGuillotine
+[SessionManager] Client 7 timed out. Severing socket 14.
+[       OK ] SessionManagerTest.DeadPeerDetectionGuillotine
+[GTest Mock] 4 tests passed.
+
+
+=== test_sharding : PASS ===
+[Benchmark] Symbol Sharding Architecture (Compile-Time Config)
+  Processed 20000000 messages across 4 shards in 618.611 ms.
+  -> Passed
+
+
+=== test_snapshot : PASS ===
+[GTest Mock] Running 2 tests.
+[ RUN      ] SnapshotTest.SaveAndLoadMemoryIntegrity
+[SNAPSHOT] Verified and Hydrated GSN: 50000
+[       OK ] SnapshotTest.SaveAndLoadMemoryIntegrity
+[ RUN      ] SnapshotTest.HaltsOnCorruption
+[       OK ] SnapshotTest.HaltsOnCorruption
+[GTest Mock] 2 tests passed.
+
+
+=== test_soupbintcp : PASS ===
+[GTest Mock] Running 3 tests.
+[ RUN      ] SoupBinTCPTest.ValidLoginTransition
+[       OK ] SoupBinTCPTest.ValidLoginTransition
+[ RUN      ] SoupBinTCPTest.RejectedLoginDisconnects
+[       OK ] SoupBinTCPTest.RejectedLoginDisconnects
+[ RUN      ] SoupBinTCPTest.TCPFragmentationReassembly
+[       OK ] SoupBinTCPTest.TCPFragmentationReassembly
+[GTest Mock] 3 tests passed.
+
+
+=== test_stress : PASS ===
+[Framework] HFT Stress Testing Suite
+  Generating 10,000,000 stochastic operations...
+  Executing benchmark...
+
+[Report]
+  Total Operations: 10000000
+  Execution Time:   2326.14 ms
+  Throughput:       4.29897e+06 ops/sec
+  Total Cycles/Op:  562.738 cycles
+  Avg Sojourn Time: 370 cycles
+
+[Memory Soak Validation]
+  Draining remaining active orders...
+  Allocator Used After Drain:   0
+  Verdict: ZERO MEMORY LEAKS DETECTED.
+
+
+=== test_tcp_framer : PASS ===
+[Unit Test] Coalescing & Fragmentation
+  -> Passed
+[Fuzz Test] Random Byte Ingestion
+  -> Passed
+[Stress Test] 10,000,000 Messages
+  Processed 10M messages in 183.267 ms
+  -> Passed
+
+
+=== test_tcp_parser : PASS ===
+Testing TCP Stream Parser...
+[INFO] Magic Ring Buffer successfully mapped into dual virtual addresses.
+  [✓] Complete packet parsed.
+  [✓] Fragmented packet coalesced.
+  [✓] Coalesced packets separated.
+  [✓] Malformed packet rejected and state reset.
+All TCP Parser tests passed!
+
+
+=== test_tcp_sender : PASS ===
+[Unit Test] Fast Path (Zero Copy)
+  -> Passed
+[Unit Test] Partial Write & EPOLLOUT
+  -> Passed
+[Unit Test] EAGAIN and Message Ordering
+  -> Passed
+[Unit Test] Slow Consumer Disconnect
+  -> Passed
+[Benchmark] Fast Path Sender
+  Processed 10M sends in 643.576 ms
+  -> Passed
+
+
+=== test_validator : PASS ===
+[Unit Test] Client Validation
+  -> Passed
+[Unit Test] Price & Qty Sanity (Branchless Arithmetic)
+  -> Passed
+[Unit Test] Symbol Validation (uint64_t Binary Search)
+  -> Passed
+[Unit Test] Duplicate Order ID Detection
+  -> Passed
+[Unit Test] Timestamp State Validation
+  -> Passed
+All Validator Unit Tests Passed!
+
+
+=== test_wal : PASS ===
+[GTest Mock] Running 2 tests.
+[ RUN      ] WalTest.WriteAndReplayPerfectSequence
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 2 contiguous events.
+[       OK ] WalTest.WriteAndReplayPerfectSequence
+[ RUN      ] WalTest.DetectsHashChainCorruption
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 2 contiguous events.
+[       OK ] WalTest.DetectsHashChainCorruption
+[GTest Mock] 2 tests passed.
+
+
+=== fuzz_engine : PASS ===
+
+
+=== fuzz_framer : PASS ===
+
+
+=== fuzz_ouch : PASS ===
+
+
+=== fuzz_router : PASS ===
+
+
+=== bench_simulator : PASS ===
+[SIMULATOR] Booting Multi-Agent Macroeconomic Engine...
+[SIMULATOR] Generating Market Participant Behaviors...
+[SIMULATOR] Synthesized 1300000 Reactive Agent Orders.
+[SIMULATOR] Injecting payload into Match Engine Core (Flash Crash Stress Test)...
+==========================================
+ FLASH CRASH REGIME BENCHMARK RESULTS     
+==========================================
+Total Orders Processed : 1299000
+Average Latency (ns)   : 6.91994 ns
+Throughput (M_Ops/sec) : 144.51 M_Ops
+==========================================
+
+
+=== bench_validator : PASS ===
+[Benchmark] Order Validation Layer (Production Traits)
+  Client Validation: 0 ns/op
+  Qty/Price Validation: 0 ns/op
+  Symbol Binary Search (N=8000): 12.2004 ns/op
+  Duplicate Order ID Check: 1.7232 ns/op
+  COMBINED Full Validation: 2.7457 ns/op
+
+

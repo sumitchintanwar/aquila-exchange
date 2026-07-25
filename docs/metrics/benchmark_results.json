@@ -1,0 +1,101 @@
+[
+  {
+    "timestamp": "2026-07-25 21:11:18",
+    "benchmark": "bench_order_book",
+    "metric": "order_book.insert_avg_ns",
+    "category": "Latency",
+    "value": 5.9584,
+    "unit": "ns/op",
+    "baseline": 10.5,
+    "delta_pct": -43.25333333333333,
+    "status": "OK"
+  },
+  {
+    "timestamp": "2026-07-25 21:11:18",
+    "benchmark": "bench_order_book",
+    "metric": "order_book.cancel_avg_ns",
+    "category": "Latency",
+    "value": 6.3305,
+    "unit": "ns/op",
+    "baseline": 9.5,
+    "delta_pct": -33.363157894736844,
+    "status": "OK"
+  },
+  {
+    "timestamp": "2026-07-25 21:11:18",
+    "benchmark": "bench_simulator",
+    "metric": "simulator.avg_latency_ns",
+    "category": "Latency",
+    "value": 8.99461,
+    "unit": "ns/op",
+    "baseline": 8.5,
+    "delta_pct": 5.818941176470585,
+    "status": "OK"
+  },
+  {
+    "timestamp": "2026-07-25 21:11:18",
+    "benchmark": "bench_simulator",
+    "metric": "simulator.throughput_mops",
+    "category": "Throughput",
+    "value": 111.178,
+    "unit": "M_Ops/sec",
+    "baseline": 120.0,
+    "delta_pct": -7.351666666666669,
+    "status": "OK"
+  },
+  {
+    "timestamp": "2026-07-25 21:11:18",
+    "benchmark": "bench_validator",
+    "metric": "validator.client_validation_ns",
+    "category": "Latency",
+    "value": 0.5409,
+    "unit": "ns/op",
+    "baseline": 0.5,
+    "delta_pct": 8.18000000000001,
+    "status": "OK"
+  },
+  {
+    "timestamp": "2026-07-25 21:11:18",
+    "benchmark": "bench_validator",
+    "metric": "validator.qty_price_validation_ns",
+    "category": "Latency",
+    "value": 1.2361,
+    "unit": "ns/op",
+    "baseline": 0.9,
+    "delta_pct": 37.34444444444444,
+    "status": "OK"
+  },
+  {
+    "timestamp": "2026-07-25 21:11:18",
+    "benchmark": "bench_validator",
+    "metric": "validator.symbol_binary_search_ns",
+    "category": "Latency",
+    "value": 13.8416,
+    "unit": "ns/op",
+    "baseline": 12.5,
+    "delta_pct": 10.732799999999997,
+    "status": "OK"
+  },
+  {
+    "timestamp": "2026-07-25 21:11:18",
+    "benchmark": "bench_validator",
+    "metric": "validator.duplicate_order_id_ns",
+    "category": "Latency",
+    "value": 2.1819,
+    "unit": "ns/op",
+    "baseline": 2.5,
+    "delta_pct": -12.723999999999993,
+    "status": "OK"
+  },
+  {
+    "timestamp": "2026-07-25 21:11:18",
+    "benchmark": "bench_validator",
+    "metric": "validator.combined_validation_ns",
+    "category": "Latency",
+    "value": 2.8062,
+    "unit": "ns/op",
+    "baseline": 4.5,
+    "delta_pct": -37.64,
+    "status": "OK"
+  }
+]

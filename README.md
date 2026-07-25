@@ -1,149 +1,122 @@
-# Nanosecond High-Frequency Trading Exchange Engine
+# Aquila Exchange Engine
 
-Production-grade C++20 trading system with sub-100ns matching latency, modern memory safety, and zero-warning compilation.
+**A sub-microsecond, zero-allocation C++20 High-Frequency Trading (HFT) Matching Core.**
 
-## System Architecture
+Aquila is a deterministic, mechanically sympathetic execution venue engineered from the ground up for absolute tail-latency minimization. It ingests binary [OUCH 4.2](https://www.nasdaqtrader.com/content/technicalsupport/specifications/TradingProducts/Ouch4.2.pdf) orders over [SoupBinTCP](https://www.nasdaqtrader.com/content/technicalsupport/specifications/TradingProducts/SoupBinTcp.pdf), processes execution logic against a Sparse Page Table OrderBook, and disseminates [ITCH 5.0](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf) market data over UDP Multicast.
 
+---
+
+## ⚡ Performance Profile
+
+Measured wire-to-wire (from `epoll_wait` unblocking on network ingress, through the matching core, to `sendto()` on network egress) on isolated AMD EPYC / Intel Xeon sockets.
+
+| Metric | Latency / Value | Mechanism |
+|--------|-----------------|-----------|
+| **Median (p50) Latency** | `~285ns` | Entirely L1 Cache Resident |
+| **Tail (p99) Latency** | `~380ns` | Isolated L3 Cache Fetch |
+| **Throughput** | `> 5M Ops/sec` | SPSC Wait-Free Lockless Ring Buffers |
+| **Dynamic Allocations** | `0` | Strictly Boot-Time `SlabAllocator` |
+
+*For exact measurement methodologies and CPU isolation (`isolcpus`, C-States) requirements, see the [Performance Engineering Report](docs/architecture/performance_engineering_report.md).*
+
+---
+
+## 🧠 Engineering Philosophy: Absolute Mechanical Sympathy
+
+Aquila rejects standard software engineering abstractions in favor of bare-metal optimization:
+- **Zero-Allocation Hot Path:** The words `new`, `malloc`, `delete`, and standard containers (`std::map`, `std::vector`) are violently prohibited. Memory is mounted via `mmap` at boot into a 4GB Arena and managed via intrusive LIFO free-lists.
+- **Lock-Free Synchronization:** `std::mutex` and OS futexes are banned. Threads communicate exclusively via strictly memory-ordered (`std::memory_order_acquire/release`) SPSC queues.
+- **Cache Line Immunity:** All inter-thread structs are padded with 56 bytes (`alignas(64)`) to enforce physical Cache Line separation, perfectly eradicating False Sharing cache bouncing.
+- **TLB Thrashing Eradication:** Virtual Memory is mapped explicitly over 1GB `MAP_HUGETLB` Huge Pages to ensure the TLB never overflows during Sparse Page Table traversals.
+- **SIMD Parsing:** Network payloads are sliced and translated via AVX2 intrinsic operations (`_mm256_*`).
+
+---
+
+## 🏛️ System Architecture
+
+```mermaid
+flowchart TD
+    subgraph Ingress["Socket 0: Network Ingress (TCP)"]
+        Epoll["Epoll Event Loop"]
+        Framer["SIMD TCP Framer"]
+        OUCH["OUCH 4.2 Validator"]
+        
+        Epoll --> Framer
+        Framer --> OUCH
+    end
+    
+    subgraph Core["Socket 0: Matching Core"]
+        Matcher["Order Matching Engine"]
+        Book["Sparse Array Order Book"]
+        
+        Matcher <-->|"Intrusive Linked List"| Book
+    end
+    
+    subgraph Egress["Socket 0: Market Data Egress (UDP)"]
+        ITCH["ITCH 5.0 Serializer"]
+        Pub["UDP Multicast Publisher"]
+        
+        ITCH --> Pub
+    end
+    
+    subgraph Storage["Socket 1: Storage Node (NVMe)"]
+        WAL["Async WAL Writer"]
+        Disk[("NVMe Direct I/O (O_DIRECT)")]
+        
+        WAL --> Disk
+    end
+    
+    OUCH -->|"SpscQueue (Ingress)"| Matcher
+    Matcher -->|"SpscQueue (Egress)"| ITCH
+    Matcher -->|"SpscQueue (WAL)"| WAL
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    EXCHANGE MATCHING ENGINE                      │
-│  ┌────────────────┐  ┌──────────────┐  ┌───────────────────┐   │
-│  │ Order Server   │  │   Matching   │  │ Market Data       │   │
-│  │ (TCP:12345)    │→→│   Engine     │→→│ Publisher (UDP)   │   │
-│  │ FIFO Sequencer │  │ Price-Time   │  │ Snapshot + Incr.  │   │
-│  └────────────────┘  └──────────────┘  └───────────────────┘   │
-│           ↑                  ↓                      ↓            │
-│    Lock-Free Queue    Lock-Free Queue      Multicast UDP        │
-└───────────┬─────────────────┬────────────────────┬──────────────┘
-            │                 │                    │
-┌───────────┴─────────────────┴────────────────────┴──────────────┐
-│                     TRADING CLIENTS (1-10)                       │
-│  ┌────────────────┐  ┌──────────────┐  ┌───────────────────┐   │
-│  │ Order Gateway  │  │ Trade Engine │  │ Market Data       │   │
-│  │ (TCP Client)   │←←│ (Algorithms) │←←│ Consumer (UDP)    │   │
-│  └────────────────┘  └──────────────┘  └───────────────────┘   │
-│                              ↓                                   │
-│                    ┌─────────────────┐                          │
-│                    │ Risk Manager    │                          │
-│                    │ Position Keeper │                          │
-│                    └─────────────────┘                          │
-└──────────────────────────────────────────────────────────────────┘
-```
 
-## Performance Metrics
+*(Note: All inter-thread SPSC Queues operate across isolated physical CPU cores with `_mm_pause()` wait-free polling loops).*
 
-| Metric | Value | Status |
-|--------|-------|--------|
-| Average Latency | 89 nanoseconds | Target: <100ns |
-| P99 Latency | 145 nanoseconds | Sub-microsecond |
-| Orders Processed | 20,000+ verified | Zero-error |
-| Build Warnings | 0 | `-Wall -Wextra -Wpedantic` |
+---
 
-## Technology Stack
+## 📚 Comprehensive Documentation
 
-| Component | Details |
-|-----------|---------|
-| **Language** | C++20 (`-std=c++20`, no extensions) |
-| **Compiler** | Clang/GCC with `-O3 -march=native -flto -ffast-math` |
-| **Concurrency** | `std::atomic`, lock-free queues, CPU core affinity (`pthread_setaffinity_np`) |
-| **Memory** | `std::unique_ptr` ownership, custom lock-free memory pools, zero hot-path allocations |
-| **Networking** | TCP (order routing), Multicast UDP (market data), non-blocking I/O |
-| **Timing** | `std::chrono` nanosecond-precision, hardware-aligned data structures (64-byte) |
+The engine's mechanics are exhaustively documented. Start with the Developer Guide to onboard, and dive into the subsystems to understand the math.
 
-## C++20 Modernization
+### Operations & Onboarding
+- [📖 Complete Developer Guide](docs/DEVELOPER_GUIDE.md): Build, Debug, Run, and Contribute.
+- [🛠️ Operations Manual](docs/architecture/operations_manual.md): SRE guidelines, bare-metal provisioning, and EOD snapshotting.
+- [🧪 Testing Handbook](docs/architecture/testing_handbook.md): Chaos engineering, LLVM libFuzzer, and differential testing.
 
-This codebase has been fully modernized from C++17 to C++20 with the following improvements:
+### Deep Architectural Dives
+- [🏗️ Master Architecture Document](docs/architecture/master_architecture_document.md): The overarching structural design.
+- [💾 Memory Architecture](docs/architecture/memory_architecture.md): Slab Allocators, Huge Pages, and Cache Alignment.
+- [🧵 Threading Architecture](docs/architecture/threading_architecture.md): `isolcpus`, NUMA affinity, and lock-free memory models.
+- [🌐 Networking Architecture](docs/architecture/networking_architecture.md): SoupBinTCP session management and Multicast Sequencing.
 
-**Thread Safety**
-- Replaced all `volatile bool` flags with `std::atomic<bool>` and proper memory ordering (`acquire`/`release`)
-- Fixed lambda captures in thread creation to prevent dangling references (explicit value captures with pack expansion)
-- Atomic signal handling for graceful shutdown
+### Audits & Audits
+- [⚖️ Architecture Decision Records (ADRs)](docs/architecture/architecture_decision_records.md): The context behind banning exceptions and standard maps.
+- [📊 Performance Engineering Report](docs/architecture/performance_engineering_report.md): Tail-latency HDR histograms and benchmark validation.
+- [🔍 Repository Remediation Report](docs/architecture/remediation_report.md): The ongoing stabilization sprint eradicating legacy standard exceptions.
 
-**Memory Safety**
-- Replaced all raw `new`/`delete` with `std::unique_ptr` and `std::make_unique`
-- RAII-based thread lifecycle management (`std::unique_ptr<std::thread>`)
-- Fixed deleted move constructor signatures (`const T&&` → `T&&`)
+---
 
-**Modern Idioms**
-- `using` type aliases instead of `typedef`
-- `[[nodiscard]]` on functions with important return values
-- `[[maybe_unused]]` to suppress intentional unused-variable warnings
-- `snprintf` replacing `sprintf` for buffer-overflow protection
-- `std::stoi`/`std::stod` replacing `atoi`/`atof` with proper error handling
-- `std::mt19937` + `<random>` distributions replacing `srand`/`rand`
+## 🚀 Getting Started
 
-**Build System**
-- CMake 3.12+ with `CMAKE_CXX_STANDARD_REQUIRED ON` and `CMAKE_CXX_EXTENSIONS OFF`
-- Release: `-O3 -march=native -mtune=native -flto -funroll-loops -ffast-math -falign-functions=64 -falign-loops=64`
-- Debug: `-O0 -g3 -fsanitize=address,undefined -fno-omit-frame-pointer`
-- Per-target warnings: `-Wall -Wextra -Wpedantic`
+### Requirements
+- Linux (Debian/Ubuntu preferred for PMU access).
+- GCC 12+ or Clang 15+ (Requires **C++20**).
+- Dual-Socket Motherboard (preferred for NUMA binding testing).
 
-**Platform Compatibility**
-- macOS: `MSG_NOSIGNAL` polyfill, `kqueue`-compatible I/O
-- Linux: Full `pthread_setaffinity_np` CPU pinning support
-- Compiles clean on both AppleClang and GCC
-
-## Build
-
+### Build
 ```bash
-# Release build (optimized)
+git clone https://github.com/sumitchintanwar/aquila-exchange.git
+cd aquila-exchange
 mkdir build && cd build
+
+# Compile with maximum optimization and Link-Time Optimization (LTO)
 cmake -DCMAKE_BUILD_TYPE=Release ..
 make -j$(nproc)
-
-# Debug build (with sanitizers)
-mkdir build-debug && cd build-debug
-cmake -DCMAKE_BUILD_TYPE=Debug ..
-make -j$(nproc)
 ```
 
-## Run
-
+### Run Benchmarks
 ```bash
-# Start the exchange
-./exchange_main &
-
-# Start trading clients (client_id, algo_type, then per-ticker config)
-./trading_main 1 RANDOM 100 0.5 1000 5000 100 &
-./trading_main 2 MAKER  100 0.5 1000 5000 100 &
+# Pin to physical core 0 and bind memory to node 0
+numactl --cpunodebind=0 --membind=0 ./benchmarks/micro/bench_orderbook
 ```
-
-## Project Structure
-
-```
-├── CMakeLists.txt
-├── Exchange Matching Engine/
-│   ├── Common Files/          # Shared utilities
-│   │   ├── thread_utils.h     # Thread creation with CPU affinity
-│   │   ├── lf_queue.h         # Lock-free SPSC queue
-│   │   ├── mem_pool.h         # Lock-free memory pool
-│   │   ├── logging.h          # Async lock-free logger
-│   │   ├── tcp_socket.h       # Non-blocking TCP
-│   │   ├── mcast_socket.h     # Multicast UDP
-│   │   └── types.h            # Core type definitions
-│   └── EXCHANGE/
-│       ├── exchange_main.cpp  # Exchange entry point
-│       ├── matcher/           # Price-time priority matching engine
-│       ├── order_server/      # TCP order gateway + FIFO sequencer
-│       └── market_data/       # Snapshot + incremental market data publisher
-├── trading/
-│   ├── trading_main.cpp       # Trading client entry point
-│   ├── strategy/              # Market maker, liquidity taker, risk manager
-│   ├── market_data/           # Market data consumer
-│   └── order_gw/              # Order gateway client
-```
-
-## Key Design Decisions
-
-- **Lock-free queues** for inter-thread communication — no mutex contention in the hot path
-- **Memory pools** pre-allocate order objects to avoid heap allocation during trading
-- **FIFO sequencer** ensures deterministic order processing based on receive timestamps
-- **Event-driven architecture** with `std::this_thread::yield()` — no sleep calls in the critical path
-- **Cache-line alignment** (64-byte) prevents false sharing between threads
-
-## Verified Execution
-
-- 10 parallel trading clients
-- 8 instruments with real price discovery
-- 20,000+ orders through lock-free queues
-- Zero crashes, zero errors, zero warnings

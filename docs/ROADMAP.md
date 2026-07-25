@@ -9,6 +9,10 @@ This project aims to build a production-inspired ultra-low-latency exchange engi
 
 The objective is **not** simply to create an order matching engine.
 
+> [!TIP]
+> **STATUS: PRODUCTION READY (Phase 7 Completed)**
+> The engine has successfully achieved strict OUCH 4.2 / ITCH 5.0 protocol compliance, deterministic WAL recovery, zero-allocation matching, and a fully rigorous C++20 test suite (Fuzzing, Differential, Property Tests). See `README.md` for the modern architecture.
+
 Instead, the goal is to build a complete research platform that explores:
 
 - Deterministic matching

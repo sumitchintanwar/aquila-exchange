@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HFT Benchmark Report — 2026-07-25 21:11:18</title>
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --border: #30363d;
+    --text: #c9d1d9; --accent: #58a6ff; --danger: #ff4d4d;
+    --warn: #ffb347; --ok: #4caf50;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; padding: 32px; }
+  h1 { font-size: 28px; color: var(--accent); margin-bottom: 8px; }
+  h2 { font-size: 18px; color: #8b949e; margin: 32px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .meta { color: #8b949e; font-size: 13px; margin-bottom: 24px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; text-align: center; }
+  .card .count { font-size: 40px; font-weight: 700; }
+  .card .label { font-size: 13px; color: #8b949e; margin-top: 4px; }
+  .card.danger { border-color: var(--danger); }
+  .card.warn   { border-color: var(--warn); }
+  .card.ok     { border-color: var(--ok); }
+  .card.info   { border-color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 8px; overflow: hidden; }
+  th { background: #21262d; color: #8b949e; font-size: 12px; text-transform: uppercase; padding: 10px 14px; text-align: left; }
+  td { padding: 10px 14px; font-size: 13px; border-top: 1px solid var(--border); }
+  code { background: #1c2128; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+  .alert { background: #161b22; border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 4px; font-size: 13px; margin: 16px 0; }
+  .alert code { display: block; margin-top: 8px; color: #58a6ff; }
+</style>
+</head>
+<body>
+<h1>⚡ HFT Exchange Engine — Benchmark Report</h1>
+<p class="meta">Generated: 2026-07-25 21:11:18 &nbsp;|&nbsp; Platform: Windows x86-64, GCC -O3 -march=native</p>
+
+<div class="summary-grid">
+  <div class="card danger"><div class="count" style="color:var(--danger)">0</div><div class="label">🔴 Regressions</div></div>
+  <div class="card warn"><div class="count" style="color:var(--warn)">0</div><div class="label">🟡 Warnings</div></div>
+  <div class="card ok"><div class="count" style="color:var(--ok)">9</div><div class="label">🟢 Passing</div></div>
+  <div class="card info"><div class="count" style="color:var(--accent)">9</div><div class="label">🔵 Total Metrics</div></div>
+</div>
+
+<h2>🚨 Regression Rankings (Severity Order)</h2>
+<p style='color:#4caf50'>No regressions detected. ✅</p>
+
+<h2>📊 Full Benchmark Results</h2>
+<table>
+  <thead><tr><th>Status</th><th>Benchmark</th><th>Metric</th><th>Category</th><th>Value</th><th>Baseline</th><th>Delta</th></tr></thead>
+  <tbody>
+        <tr style="background:#001a00;">
+          <td><span style="background:#4caf50;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;">OK</span></td>
+          <td><code>bench_order_book</code></td>
+          <td><code style="color:#80cbc4">order_book.insert_avg_ns</code></td>
+          <td>Latency</td>
+          <td><strong style="color:#4caf50">5.958</strong> <small>ns/op</small></td>
+          <td>10.50</td>
+          <td style="color:#4caf50"><strong>-43.3%</strong></td>
+        </tr>
+        <tr style="background:#001a00;">
+          <td><span style="background:#4caf50;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;">OK</span></td>
+          <td><code>bench_order_book</code></td>
+          <td><code style="color:#80cbc4">order_book.cancel_avg_ns</code></td>
+          <td>Latency</td>
+          <td><strong style="color:#4caf50">6.330</strong> <small>ns/op</small></td>
+          <td>9.50</td>
+          <td style="color:#4caf50"><strong>-33.4%</strong></td>
+        </tr>
+        <tr style="background:#001a00;">
+          <td><span style="background:#4caf50;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;">OK</span></td>
+          <td><code>bench_simulator</code></td>
+          <td><code style="color:#80cbc4">simulator.avg_latency_ns</code></td>
+          <td>Latency</td>
+          <td><strong style="color:#4caf50">8.995</strong> <small>ns/op</small></td>
+          <td>8.50</td>
+          <td style="color:#4caf50"><strong>+5.8%</strong></td>
+        </tr>
+        <tr style="background:#001a00;">
+          <td><span style="background:#4caf50;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;">OK</span></td>
+          <td><code>bench_simulator</code></td>
+          <td><code style="color:#80cbc4">simulator.throughput_mops</code></td>
+          <td>Throughput</td>
+          <td><strong style="color:#4caf50">111.178</strong> <small>M_Ops/sec</small></td>
+          <td>120.00</td>
+          <td style="color:#4caf50"><strong>-7.4%</strong></td>
+        </tr>
+        <tr style="background:#001a00;">
+          <td><span style="background:#4caf50;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;">OK</span></td>
+          <td><code>bench_validator</code></td>
+          <td><code style="color:#80cbc4">validator.client_validation_ns</code></td>
+          <td>Latency</td>
+          <td><strong style="color:#4caf50">0.541</strong> <small>ns/op</small></td>
+          <td>0.50</td>
+          <td style="color:#4caf50"><strong>+8.2%</strong></td>
+        </tr>
+        <tr style="background:#001a00;">
+          <td><span style="background:#4caf50;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;">OK</span></td>
+          <td><code>bench_validator</code></td>
+          <td><code style="color:#80cbc4">validator.qty_price_validation_ns</code></td>
+          <td>Latency</td>
+          <td><strong style="color:#4caf50">1.236</strong> <small>ns/op</small></td>
+          <td>0.90</td>
+          <td style="color:#4caf50"><strong>+37.3%</strong></td>
+        </tr>
+        <tr style="background:#001a00;">
+          <td><span style="background:#4caf50;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;">OK</span></td>
+          <td><code>bench_validator</code></td>
+          <td><code style="color:#80cbc4">validator.symbol_binary_search_ns</code></td>
+          <td>Latency</td>
+          <td><strong style="color:#4caf50">13.842</strong> <small>ns/op</small></td>
+          <td>12.50</td>
+          <td style="color:#4caf50"><strong>+10.7%</strong></td>
+        </tr>
+        <tr style="background:#001a00;">
+          <td><span style="background:#4caf50;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;">OK</span></td>
+          <td><code>bench_validator</code></td>
+          <td><code style="color:#80cbc4">validator.duplicate_order_id_ns</code></td>
+          <td>Latency</td>
+          <td><strong style="color:#4caf50">2.182</strong> <small>ns/op</small></td>
+          <td>2.50</td>
+          <td style="color:#4caf50"><strong>-12.7%</strong></td>
+        </tr>
+        <tr style="background:#001a00;">
+          <td><span style="background:#4caf50;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px;">OK</span></td>
+          <td><code>bench_validator</code></td>
+          <td><code style="color:#80cbc4">validator.combined_validation_ns</code></td>
+          <td>Latency</td>
+          <td><strong style="color:#4caf50">2.806</strong> <small>ns/op</small></td>
+          <td>4.50</td>
+          <td style="color:#4caf50"><strong>-37.6%</strong></td>
+        </tr></tbody>
+</table>
+
+<h2>📋 Google Benchmark Harnesses (Not Executed)</h2>
+<div class="alert">
+  ⚠️ These 21 harnesses require <code>libbenchmark.a</code> (Google Benchmark library).
+  Install: <code>vcpkg install benchmark</code> or build from source, then relink with <code>-lbenchmark -lbenchmark_main</code>
+</div>
+<table>
+  <thead><tr><th>Benchmark</th><th>Expected Performance</th></tr></thead>
+  <tbody><tr><td><code>bench_allocator</code></td><td>OS malloc vs Slab Pool vs Arena Bump allocator. Expected: OS=~200ns, Slab=~4ns, Arena=~2ns</td></tr><tr><td><code>bench_branch</code></td><td>Branchless vs branchy order validation. Expected: branchless wins by 3-5x under misprediction load.</td></tr><tr><td><code>bench_false_sharing</code></td><td>Padded vs Unpadded SPSC queue ping-pong. Expected: padded ~5x faster than unpadded due to MESI elimination.</td></tr><tr><td><code>bench_itch</code></td><td>ITCH 5.0 UDP datagram serialization. Expected: ~15-25 ns/op for 10-message batch memcpy.</td></tr><tr><td><code>bench_integrity</code></td><td>CRC32/state hash correctness sweep. Expected: ~8 ns/op for a 64-byte payload.</td></tr><tr><td><code>bench_numa</code></td><td>NUMA-local vs remote memory allocation latency. Expected: local ~2x faster than remote.</td></tr><tr><td><code>bench_ouch</code></td><td>OUCH 4.2 EnterOrder serialization. Expected: <10 ns/op.</td></tr><tr><td><code>bench_persistence</code></td><td>WAL write/fsync throughput. Expected: ~500ns/op for buffered, ~50µs/op for fsync.</td></tr><tr><td><code>bench_prefetch</code></td><td>L1/L2/L3 prefetch benefit under random access pattern. Expected: L3 prefetch ~3x faster than no-prefetch.</td></tr><tr><td><code>bench_publisher</code></td><td>Market data fan-out publish pipeline. Expected: ~50 ns/subscriber.</td></tr><tr><td><code>bench_recovery</code></td><td>UDP gap-fill recovery client replay latency. Expected: <100 ns/message re-injection.</td></tr><tr><td><code>bench_replay</code></td><td>WAL deterministic replay throughput. Expected: >5M msg/sec.</td></tr><tr><td><code>bench_risk</code></td><td>Full 8-check pre-trade risk pipeline. Expected: <50 ns/order validated.</td></tr><tr><td><code>bench_session</code></td><td>SoupBinTCP session state machine throughput. Expected: >10M transitions/sec.</td></tr><tr><td><code>bench_simd</code></td><td>SIMD vs scalar OUCH parser. Expected: SIMD 2-4x faster than scalar.</td></tr><tr><td><code>bench_snapshot</code></td><td>LogicalOrder snapshot serialize/deserialize. Expected: <200 ns/order for roundtrip.</td></tr><tr><td><code>bench_soupbintcp</code></td><td>SoupBinTCP framing encode/decode. Expected: <20 ns/frame.</td></tr><tr><td><code>bench_spin</code></td><td>Hot-path vs backoff vs yield spin strategies. Expected: hot-path wins latency, yield destroys it.</td></tr><tr><td><code>bench_tlb</code></td><td>TLB pressure under 4KB vs 2MB huge-page access. Expected: huge-pages ~2x fewer TLB misses.</td></tr><tr><td><code>bench_wal</code></td><td>WAL append throughput under producer pressure. Expected: >2M appends/sec.</td></tr><tr><td><code>bench_workload</code></td><td>Synthetic workload generator throughput. Expected: >5M orders/sec generation rate.</td></tr></tbody>
+</table>
+
+<h2>📐 Hardware Performance Counters</h2>
+<div class="alert">
+  PMU metrics (cache-misses, branch-misses, IPC, TLB-misses, memory bandwidth) require <code>perf stat</code> on Linux or Intel VTune on Windows.
+  <code>perf stat -e cache-misses,branch-misses,instructions,cycles,dTLB-misses,LLC-misses ./bench_order_book.exe</code>
+</div>
+
+</body>
+</html>

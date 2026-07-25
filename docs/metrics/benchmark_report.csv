@@ -1,0 +1,10 @@
+timestamp,benchmark,metric,category,value,unit,baseline,delta_pct,status
+2026-07-25 21:11:18,bench_order_book,order_book.insert_avg_ns,Latency,5.9584,ns/op,10.5000,-43.25,OK
+2026-07-25 21:11:18,bench_order_book,order_book.cancel_avg_ns,Latency,6.3305,ns/op,9.5000,-33.36,OK
+2026-07-25 21:11:18,bench_simulator,simulator.avg_latency_ns,Latency,8.9946,ns/op,8.5000,5.82,OK
+2026-07-25 21:11:18,bench_simulator,simulator.throughput_mops,Throughput,111.1780,M_Ops/sec,120.0000,-7.35,OK
+2026-07-25 21:11:18,bench_validator,validator.client_validation_ns,Latency,0.5409,ns/op,0.5000,8.18,OK
+2026-07-25 21:11:18,bench_validator,validator.qty_price_validation_ns,Latency,1.2361,ns/op,0.9000,37.34,OK
+2026-07-25 21:11:18,bench_validator,validator.symbol_binary_search_ns,Latency,13.8416,ns/op,12.5000,10.73,OK
+2026-07-25 21:11:18,bench_validator,validator.duplicate_order_id_ns,Latency,2.1819,ns/op,2.5000,-12.72,OK
+2026-07-25 21:11:18,bench_validator,validator.combined_validation_ns,Latency,2.8062,ns/op,4.5000,-37.64,OK

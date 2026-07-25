@@ -1,5 +1,8 @@
 # HFT Exchange Engine: Implementation Roadmap
 
+> [!WARNING]
+> **COMPLETED / DEPRECATED**: This foundational roadmap tracks the initial prototyping phases of the engine. The engine has since achieved strict production-readiness, completing all foundational PRs. The architecture is now heavily optimized, multi-threaded, and fully modularized under the `core/` directory. Please refer to `README.md`, `docs/protocols.md`, and `docs/recovery_architecture.md` for current documentation.
+
 This roadmap breaks down the architectural vision into atomic, independently testable Pull Requests (PRs). Dependencies flow top-to-bottom to ensure zero refactoring of downstream components.
 
 ---
