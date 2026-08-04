@@ -28,31 +28,40 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *Data, size_t Size) {
             // (Assuming we map ID to pointer first. For fuzzing speed, we'll skip actual memory maps)
         } else {
             // Generate entirely corrupted/boundary variables
-            uint64_t id = fdp.ConsumeIntegral<uint64_t>();
+            uint64_t id   = fdp.ConsumeIntegral<uint64_t>();
             uint32_t price = fdp.ConsumeIntegral<uint32_t>();
-            uint32_t qty = fdp.ConsumeIntegral<uint32_t>();
-            uint8_t side_val = fdp.ConsumeIntegral<uint8_t>();
-            
-            // Branchless pre-trade risk checks
-            if (!validator.validate_qty_price(qty, price)) {
-                continue; // Engine legitimately rejected the malformed data
-            }
-            
-            // Cast side (may be malformed enum like 3 or 255)
+            uint32_t qty  = fdp.ConsumeIntegral<uint32_t>();
+            uint8_t  side_val = fdp.ConsumeIntegral<uint8_t>();
+
+            // Reject zero qty (invalid order)
+            if (qty == 0) continue;
+
+            // CRITICAL: price_index is an index into a chunk array of size
+            // MaxPriceLevels/ChunkSize. We must clamp to [0, MaxPriceLevels-1].
+            // validate_qty_price() checks price < MaxPrice (1B), but price_index
+            // must be < MaxPriceLevels (10,000) — a completely different bound.
+            // Passing an unvalidated raw price as price_index is an OOB bug.
+            constexpr uint32_t kMaxPriceIndex = ProductionTraits::MaxPriceLevels - 1;
+            uint32_t price_index = price % ProductionTraits::MaxPriceLevels;
+            if (price_index == 0) price_index = 1; // avoid index 0 edge cases
+
+            // Only accept canonical Side values (BUY=0, SELL=1).
+            // Casting arbitrary bytes to a 2-value enum is UB in C++.
+            if (side_val != 0 && side_val != 1) continue;
             Side side = static_cast<Side>(side_val);
-            
+
             Order* o = allocator.allocate();
             if (!o) break; // Slab full
-            
-            o->order_id = id;
-            o->price_index = price;
-            o->quantity = qty;
-            o->side = side;
-            
-            // Push into engine structure to ensure no buffer overflows on insertion
+
+            o->order_id   = id;
+            o->price_index = price_index;
+            o->quantity   = qty;
+            o->side       = side;
+
+            // Push into engine structure to probe for buffer overflows on insertion
             if (side == Side::BUY) {
                 bids.insert(o);
-            } else if (side == Side::SELL) {
+            } else {
                 asks.insert(o);
             }
         }

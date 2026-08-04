@@ -64,11 +64,13 @@ jobs:
 
     - name: Performance Regression Gate
       # Fails CI if any gated benchmark regresses on CI VMs.
+      # Cross-environment comparisons (VM vs bare-metal) are auto-skipped.
+      # 20%/10% thresholds tolerate OS jitter without isolcpus/locked turbo.
       run: |
         python3 scripts/check_regression.py \
-          --threshold 25.0 \
+          --threshold 20.0 \
           --metric p99_ns \
-          --noise-floor 25.0
+          --noise-floor 10.0
 
     - name: Upload Benchmark Artifacts
       uses: actions/upload-artifact@v4

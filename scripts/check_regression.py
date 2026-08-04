@@ -109,6 +109,30 @@ def main():
     baseline_map = {r["benchmark"]: r for r in by_commit[baseline_commit]}
     current_map  = {r["benchmark"]: r for r in by_commit[current_commit]}
 
+    # ── Cross-environment detection ──────────────────────────────────────────
+    # Latency benchmarks are highly hardware-sensitive. Comparing a CI VM run
+    # against a bare-metal baseline always produces false regressions because
+    # GitHub Actions VMs are 2-5x slower than bare metal for sub-us workloads.
+    # We detect this by comparing cpu_model and kernel fields in the history.
+    # If they differ, the gate is skipped with a clear diagnostic.
+    baseline_sample = next(iter(baseline_map.values()), {})
+    current_sample  = next(iter(current_map.values()), {})
+    baseline_cpu    = baseline_sample.get("cpu_model", "")
+    current_cpu     = current_sample.get("cpu_model", "")
+    baseline_kernel = baseline_sample.get("kernel", "")
+    current_kernel  = current_sample.get("kernel", "")
+
+    if baseline_cpu != current_cpu or baseline_kernel != current_kernel:
+        print("[check_regression] WARNING: Cross-environment comparison detected -- SKIPPING gate.")
+        print(f"  Baseline: cpu={baseline_cpu!r}  kernel={baseline_kernel!r}")
+        print(f"  Current:  cpu={current_cpu!r}  kernel={current_kernel!r}")
+        print()
+        print("  Latency regressions across hardware classes are not meaningful.")
+        print("  The regression gate only fires when both runs share the same hardware.")
+        print("  Use bare-metal self-hosted runners for production-grade gating.")
+        sys.exit(0)
+    # ─────────────────────────────────────────────────────────────────────────
+
     metric = args.metric
     threshold   = args.threshold
     noise_floor = args.noise_floor
