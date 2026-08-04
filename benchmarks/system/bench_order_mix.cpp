@@ -29,7 +29,7 @@ using namespace hft::bench;
 // ─────────────────────────────────────────────────────────────────────────────
 
 constexpr size_t BOOK_DEPTH  = 100'000;  // max ticks
-constexpr size_t POOL_SIZE   = 400'000;
+constexpr size_t POOL_SIZE   = 1'200'000;
 constexpr size_t N_ORDERS    = 500'000;  // samples per mix scenario
 
 struct MixScenario {
@@ -52,40 +52,51 @@ static constexpr MixScenario SCENARIOS[] = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 static void run_scenario(const MixScenario& s) {
-    // Fresh book and allocator for every scenario
+    // Fresh book and allocator for every scenario sized to prevent pool exhaustion
     auto slab  = std::make_unique<SlabAllocator<Order, POOL_SIZE>>();
     auto bids  = std::make_unique<OrderBookSide<BOOK_DEPTH, Side::BUY>>();
     auto asks  = std::make_unique<OrderBookSide<BOOK_DEPTH, Side::SELL>>();
 
-    // Pre-seed 100K resting bid orders so cancels and market orders have targets
-    constexpr size_t SEED = 100'000;
-    std::vector<Order*> resting(SEED, nullptr);
-    for (size_t i = 0; i < SEED; ++i) {
+    size_t n_limit  = static_cast<size_t>(N_ORDERS * s.pct_limit);
+    size_t n_cancel = static_cast<size_t>(N_ORDERS * s.pct_cancel);
+    size_t n_market = N_ORDERS - n_limit - n_cancel;
+
+    // Pre-seed resting bid orders for all cancel operations to prevent array depletion
+    std::vector<Order*> resting(n_cancel, nullptr);
+    for (size_t i = 0; i < n_cancel; ++i) {
         Order* o = slab->allocate();
-        o->order_id   = i;
+        o->order_id   = i + 1;
         o->client_id  = 1;
-        o->price_index = 5000 + (i % 500);
+        o->price_index = 5000 + static_cast<uint32_t>(i % 500);
         o->quantity   = 100;
         o->side       = Side::BUY;
         bids->insert(o);
         resting[i] = o;
     }
 
-    size_t n_limit  = static_cast<size_t>(N_ORDERS * s.pct_limit);
-    size_t n_cancel = static_cast<size_t>(N_ORDERS * s.pct_cancel);
-    size_t n_market = N_ORDERS - n_limit - n_cancel;
+    // Pre-seed resting ask orders for market sweep operations
+    for (size_t i = 0; i < n_market; ++i) {
+        Order* o = slab->allocate();
+        if (o) {
+            o->order_id   = n_cancel + 1'000'000 + i;
+            o->client_id  = 2;
+            o->price_index = 5500 + static_cast<uint32_t>(i % 500);
+            o->quantity   = 200;
+            o->side       = Side::SELL;
+            asks->insert(o);
+        }
+    }
 
     LatencyStats stats(N_ORDERS);
-    size_t resting_idx = 0;
 
     // --- Limit orders ---
     for (size_t i = 0; i < n_limit; ++i) {
         uint64_t t0 = now_ns();
         Order* o = slab->allocate();
         if (o) {
-            o->order_id   = SEED + i;
+            o->order_id   = n_cancel + 2'000'000 + i;
             o->client_id  = 1;
-            o->price_index = 4500 + (i % 500);
+            o->price_index = 4500 + static_cast<uint32_t>(i % 500);
             o->quantity   = 100;
             o->side       = Side::BUY;
             bids->insert(o);
@@ -93,31 +104,16 @@ static void run_scenario(const MixScenario& s) {
         stats.record(now_ns() - t0);
     }
 
-    // --- Cancel orders ---
+    // --- Cancel orders (100% hit rate on active resting orders) ---
     for (size_t i = 0; i < n_cancel; ++i) {
-        size_t idx = (resting_idx++) % SEED;
+        Order* o = resting[i];
         uint64_t t0 = now_ns();
-        if (resting[idx]) {
-            bids->cancel(resting[idx]);
-            slab->deallocate(resting[idx]);
-            resting[idx] = nullptr;
-        }
+        bids->cancel(o);
         stats.record(now_ns() - t0);
+        slab->deallocate(o);
     }
 
     // --- Market orders (aggressive match against asks) ---
-    // Seed the ask side with liquidity for market orders to consume
-    for (size_t i = 0; i < n_market && i < SEED; ++i) {
-        Order* o = slab->allocate();
-        if (o) {
-            o->order_id   = 2 * SEED + i;
-            o->client_id  = 2;
-            o->price_index = 5500 + (i % 500);
-            o->quantity   = 200;
-            o->side       = Side::SELL;
-            asks->insert(o);
-        }
-    }
     for (size_t i = 0; i < n_market; ++i) {
         uint64_t t0 = now_ns();
         asks->match(100, 6000);  // aggressive buy sweeping asks

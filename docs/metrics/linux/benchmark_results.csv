@@ -1,0 +1,16 @@
+Benchmark,Status,Duration(s),ExitCode,Reason
+bench_allocator_pressure,PASS,0.62,0,Execution successful
+bench_cache_behavior,PASS,0.05,0,Execution successful
+bench_depth_scaling,PASS,0.42,0,Execution successful
+bench_differential,PASS,0.81,0,Execution successful
+bench_e2e_pipeline,PASS,1.62,0,Execution successful
+bench_failure_recovery,PASS,1.89,0,Execution successful
+bench_longduration,PASS,144.72,0,Execution successful
+bench_network_proto,PASS,1.03,0,Execution successful
+bench_order_mix,PASS,0.28,0,Execution successful
+bench_recovery_detailed,PASS,9.85,0,Execution successful
+bench_regression_runner,PASS,1.81,0,Execution successful
+bench_snapshot_detailed,PASS,0.09,0,Execution successful
+bench_symbol_scaling,PASS,5.72,0,Execution successful
+bench_thread_scaling,PASS,0.67,0,Execution successful
+bench_wal_detailed,PASS,127.59,0,Execution successful

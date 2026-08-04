@@ -63,14 +63,16 @@ static void write_wal(const std::string& path, size_t n_entries) {
 // ─────────────────────────────────────────────────────────────────────────────
 // Replay a WAL file and return elapsed nanoseconds
 // ─────────────────────────────────────────────────────────────────────────────
-static uint64_t replay_wal(const std::string& path, size_t& events_out) {
+static uint64_t replay_wal(const std::string& path, size_t& events_out, bool evict_cache = true) {
     events_out = 0;
 
-    // Evict from OS Page Cache to measure true NVMe read latency
-    int fd = open(path.c_str(), O_RDONLY);
-    if (fd >= 0) {
-        posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
-        close(fd);
+    // Evict from OS Page Cache only for cold start benchmarks
+    if (evict_cache) {
+        int fd = open(path.c_str(), O_RDONLY);
+        if (fd >= 0) {
+            posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
+            close(fd);
+        }
     }
 
     uint64_t t0 = now_ns();
@@ -90,10 +92,10 @@ static void bench_cold_vs_warm() {
     // Write the WAL
     write_wal(path, N_ENTRIES);
 
-    // Cold start — one shot immediately after write
+    // Cold start — one shot immediately after write with page cache eviction
     {
         size_t events = 0;
-        uint64_t elapsed = replay_wal(path, events);
+        uint64_t elapsed = replay_wal(path, events, true);
         double elapsed_s  = static_cast<double>(elapsed) / 1e9;
         double evps       = static_cast<double>(events) / elapsed_s;
 
@@ -105,12 +107,12 @@ static void bench_cold_vs_warm() {
                   << static_cast<double>(elapsed) / static_cast<double>(events) << " ns\n";
     }
 
-    // Warm start — repeated replays (OS page cache warm)
+    // Warm start — repeated replays with warm OS page cache (no evictions)
     constexpr size_t WARM_REPS = 10;
     LatencyStats warm_stats(WARM_REPS);
     size_t events = 0;
     for (size_t r = 0; r < WARM_REPS; ++r) {
-        warm_stats.record(replay_wal(path, events));
+        warm_stats.record(replay_wal(path, events, false));
     }
     std::cout << "\n=== Warm Start Recovery (" << WARM_REPS << " reps, "
               << N_ENTRIES << " entries each) ===\n";

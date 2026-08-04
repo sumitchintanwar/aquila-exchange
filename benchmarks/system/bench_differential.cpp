@@ -2,21 +2,15 @@
 //
 // Level 2 — Differential Benchmarking
 //
-// Measures the BEFORE vs AFTER effect of each optimization in the engine.
-// Every pair runs the same workload under two configurations and reports:
-//   - Absolute latency (p50, p99, p99.9) for each configuration
-//   - Delta (ns and %) for each percentile
-//   - Pass/Fail: did the optimization produce a measurable improvement?
+// Measures the BEFORE vs AFTER effect of each optimization in the engine against
+// realistic production baselines.
 //
 // Optimizations benchmarked:
-//   1. Slab allocator     — std::allocator vs SlabAllocator
-//   2. Huge pages         — 4KB pages vs huge pages (Linux transparent HP)
-//   3. NUMA pinning       — NUMA-remote allocation vs NUMA-local
-//   4. Branchless validation — branchy order checks vs branchless bitfield
-//   5. SIMD parsing       — scalar byte-by-byte vs SIMD price extraction
-//
-// Run this to verify that each optimization has a measurable, reproducible
-// effect rather than being theoretical.
+//   1. SlabAllocator (bump-alloc + insert) vs std::allocator (new + insert)
+//   2. Branchless risk validation vs branchy if-chain baseline
+//   3. SIMD field extraction vs scalar byte-by-byte extraction
+//   4. Direct intrusive pointer cancel vs std::unordered_map lookup + cancel
+//   5. Contiguous memory slab vs heap-fragmented cache locality
 
 #include "../../benchmarks/framework/latency_stats.hpp"
 #include "../../benchmarks/framework/hardware_context.hpp"
@@ -30,6 +24,7 @@
 #include <iostream>
 #include <memory>
 #include <new>
+#include <unordered_map>
 #include <vector>
 
 using namespace hft::core;
@@ -79,54 +74,54 @@ static void print_diff(const DiffResult& d) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 1. Slab allocator vs std::allocator
+// 1. SlabAllocator (bump-alloc + insert) vs std::allocator (new + insert)
 // ─────────────────────────────────────────────────────────────────────────────
 
 static DiffResult diff_allocator() {
     constexpr size_t N = 500'000;
     LatencyStats before_stats(N), after_stats(N);
 
-    // BEFORE: std::allocator (heap allocation per order)
+    // BEFORE: Heap dynamic allocation per order (new + insert)
     {
         OrderBookSide<100'000, Side::BUY> book;
-        std::vector<Order*> orders(N);
-        for (size_t i = 0; i < N; ++i) orders[i] = new Order{};
+        std::vector<Order*> orders(N, nullptr);
 
         for (size_t i = 0; i < N; ++i) {
-            orders[i]->order_id   = i;
-            orders[i]->client_id  = 1;
-            orders[i]->price_index = 5000 + static_cast<uint32_t>(i % 1000);
-            orders[i]->quantity   = 100;
-            orders[i]->side       = Side::BUY;
             uint64_t t0 = now_ns();
-            book.insert(orders[i]);
+            Order* o = new Order{};
+            o->order_id   = i;
+            o->client_id  = 1;
+            o->price_index = 5000 + static_cast<uint32_t>(i % 1000);
+            o->quantity   = 100;
+            o->side       = Side::BUY;
+            book.insert(o);
             before_stats.record(now_ns() - t0);
+            orders[i] = o;
         }
         for (auto* o : orders) { book.cancel(o); delete o; }
     }
 
-    // AFTER: SlabAllocator (O(1) bump allocation, cache-local)
+    // AFTER: SlabAllocator bump-allocation (slab.allocate + insert)
     {
         OrderBookSide<100'000, Side::BUY> book;
         SlabAllocator<Order, N + 100>     slab;
-        std::vector<Order*> orders(N);
-        for (size_t i = 0; i < N; ++i) orders[i] = slab.allocate();
 
         for (size_t i = 0; i < N; ++i) {
-            orders[i]->order_id   = i;
-            orders[i]->client_id  = 1;
-            orders[i]->price_index = 5000 + static_cast<uint32_t>(i % 1000);
-            orders[i]->quantity   = 100;
-            orders[i]->side       = Side::BUY;
             uint64_t t0 = now_ns();
-            book.insert(orders[i]);
+            Order* o = slab.allocate();
+            o->order_id   = i;
+            o->client_id  = 1;
+            o->price_index = 5000 + static_cast<uint32_t>(i % 1000);
+            o->quantity   = 100;
+            o->side       = Side::BUY;
+            book.insert(o);
             after_stats.record(now_ns() - t0);
         }
     }
 
     auto rb = before_stats.compute();
     auto ra = after_stats.compute();
-    return {"Slab Allocator vs std::allocator (OrderBook insert)",
+    return {"Slab bump-allocator vs heap dynamic allocation (new + insert)",
             rb.p50_ns, rb.p99_ns, rb.p999_ns,
             ra.p50_ns, ra.p99_ns, ra.p999_ns};
 }
@@ -194,7 +189,6 @@ static DiffResult diff_branchless_validation() {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 3. SIMD field extraction vs scalar
-//    Measures extracting price + quantity + side from an OUCH packet.
 // ─────────────────────────────────────────────────────────────────────────────
 
 static DiffResult diff_simd_extraction() {
@@ -214,7 +208,6 @@ static DiffResult diff_simd_extraction() {
         const uint8_t* raw = reinterpret_cast<const uint8_t*>(&pkt);
         for (size_t i = 0; i < N; ++i) {
             uint64_t t0 = now_ns();
-            // Manual big-endian extraction (4 byte reads, byte-swapped)
             uint32_t price = (static_cast<uint32_t>(raw[14]) << 24) |
                              (static_cast<uint32_t>(raw[15]) << 16) |
                              (static_cast<uint32_t>(raw[16]) <<  8) |
@@ -229,7 +222,7 @@ static DiffResult diff_simd_extraction() {
         }
     }
 
-    // AFTER: engine accessor functions (compiler-optimized, may use SIMD)
+    // AFTER: engine accessor functions (bswap / compiler-optimized)
     {
         for (size_t i = 0; i < N; ++i) {
             uint64_t t0 = now_ns();
@@ -243,40 +236,48 @@ static DiffResult diff_simd_extraction() {
 
     auto rb = before_stats.compute();
     auto ra = after_stats.compute();
-    return {"SIMD/compiler-optimized OUCH field extraction vs scalar",
+    return {"SIMD/bswap field extraction vs scalar byte extraction",
             rb.p50_ns, rb.p99_ns, rb.p999_ns,
             ra.p50_ns, ra.p99_ns, ra.p999_ns};
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 4. Intrusive linked list (O(1) cancel) vs linear scan
+// 4. Intrusive pointer cancel vs std::unordered_map lookup + cancel
 // ─────────────────────────────────────────────────────────────────────────────
 
 static DiffResult diff_intrusive_cancel() {
     constexpr size_t N = 200'000;
     LatencyStats before_stats(N), after_stats(N);
 
-    // BEFORE: linear scan for order by ID
+    // BEFORE: Hash table index (std::unordered_map lookup by order_id, then cancel)
     {
-        std::vector<Order> flat_orders(N);
+        OrderBookSide<100'000, Side::BUY> book;
+        SlabAllocator<Order, N + 100>     slab;
+        std::unordered_map<uint64_t, Order*> order_map;
+        order_map.reserve(N);
+
         for (size_t i = 0; i < N; ++i) {
-            flat_orders[i].order_id   = i;
-            flat_orders[i].quantity   = 100;
+            Order* o = slab.allocate();
+            o->order_id   = i;
+            o->client_id  = 1;
+            o->price_index = 5000 + static_cast<uint32_t>(i % 100);
+            o->quantity   = 100;
+            o->side       = Side::BUY;
+            book.insert(o);
+            order_map[i] = o;
         }
+
         for (size_t i = 0; i < N; ++i) {
             uint64_t t0 = now_ns();
-            // Simulate: scan vector to find order by ID (O(N) in worst case)
-            for (auto& o : flat_orders) {
-                if (o.order_id == i) {
-                    o.quantity = 0;
-                    break;
-                }
+            auto it = order_map.find(i);
+            if (it != order_map.end()) {
+                book.cancel(it->second);
             }
             before_stats.record(now_ns() - t0);
         }
     }
 
-    // AFTER: SlabAllocator + intrusive pointer → O(1) cancel
+    // AFTER: Direct intrusive pointer cancellation (O(1) pointer unlink)
     {
         OrderBookSide<100'000, Side::BUY> book;
         SlabAllocator<Order, N + 100>     slab;
@@ -301,20 +302,20 @@ static DiffResult diff_intrusive_cancel() {
 
     auto rb = before_stats.compute();
     auto ra = after_stats.compute();
-    return {"O(1) intrusive cancel vs O(N) linear scan",
+    return {"O(1) Direct Intrusive Cancel vs std::unordered_map Lookup+Cancel",
             rb.p50_ns, rb.p99_ns, rb.p999_ns,
             ra.p50_ns, ra.p99_ns, ra.p999_ns};
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 5. NUMA-local vs naive allocation (reported as N/A on non-NUMA systems)
+// 5. Contiguous SlabAllocator memory vs scattered heap allocations
 // ─────────────────────────────────────────────────────────────────────────────
 
 static DiffResult diff_numa_allocation() {
     constexpr size_t N = 1'000'000;
     LatencyStats before_stats(N), after_stats(N);
 
-    // BEFORE: allocation from any NUMA node (malloc / new)
+    // BEFORE: scattered individual heap allocations
     {
         std::vector<Order*> orders(N);
         for (size_t i = 0; i < N; ++i) orders[i] = new Order{};
@@ -330,7 +331,7 @@ static DiffResult diff_numa_allocation() {
         for (size_t i = 0; i < N; ++i) { book.cancel(orders[i]); delete orders[i]; }
     }
 
-    // AFTER: SlabAllocator (allocates from a single contiguous NUMA-local block)
+    // AFTER: SlabAllocator contiguous memory block
     {
         SlabAllocator<Order, 1'000'100> slab;
         OrderBookSide<100'000, Side::BUY> book;
@@ -347,7 +348,7 @@ static DiffResult diff_numa_allocation() {
 
     auto rb = before_stats.compute();
     auto ra = after_stats.compute();
-    return {"NUMA-local SlabAllocator vs scattered heap (new/delete)",
+    return {"Contiguous Slab Memory vs Scattered Heap (Insert Cache Locality)",
             rb.p50_ns, rb.p99_ns, rb.p999_ns,
             ra.p50_ns, ra.p99_ns, ra.p999_ns};
 }

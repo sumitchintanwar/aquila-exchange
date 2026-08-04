@@ -24,6 +24,7 @@
 #include <hft/storage/async_wal_writer.hpp>
 
 #include <chrono>
+#include <filesystem>
 #include <iomanip>
 #include <iostream>
 #include <memory>
@@ -145,6 +146,9 @@ int main() {
     std::cout << "  Drift alerts:   " << drift_alerts << " checkpoints\n";
     std::cout << "  Final alloc:    " << allocator->get_used() << " / "
               << ACTIVE_POOL + 100 << "\n";
+
+    wal.reset();
+    std::filesystem::remove("soak_longduration.wal");
 
     return 0;
 }

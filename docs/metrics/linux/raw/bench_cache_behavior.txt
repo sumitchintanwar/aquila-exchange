@@ -1,0 +1,41 @@
+╔══════════════════════════════════════════════════════╗
+║  Aquila Exchange — Level 2 Cache Behavior Benchmark  ║
+╚══════════════════════════════════════════════════════╝
+  All counters below are MEASURED values.
+  No projections or estimates are presented.
+  [WARNING] No perf counters could be opened. Check kernel.perf_event_paranoid.
+
+=== Measured Hardware Counters: OrderBook Insert (1M ops) ===
+  Operations:       1000000
+  CPU cycles              0 (0.00 per op)
+  Instructions            0 (0.00 per op)
+  LLC misses              0 (0.00 per op)
+  Branch misses           0 (0.00 per op)
+  L1D misses              0 (0.00 per op)
+  L2/LLC read misses      0 (0.00 per op)
+  DTLB misses             0 (0.00 per op)
+  ITLB misses             0 (0.00 per op)
+  [WARNING] No perf counters could be opened. Check kernel.perf_event_paranoid.
+
+=== Measured Hardware Counters: OrderBook Cancel (1M ops) ===
+  Operations:       1000000
+  CPU cycles              0 (0.00 per op)
+  Instructions            0 (0.00 per op)
+  LLC misses              0 (0.00 per op)
+  Branch misses           0 (0.00 per op)
+  L1D misses              0 (0.00 per op)
+  L2/LLC read misses      0 (0.00 per op)
+  DTLB misses             0 (0.00 per op)
+  ITLB misses             0 (0.00 per op)
+  [WARNING] No perf counters could be opened. Check kernel.perf_event_paranoid.
+
+=== Measured Hardware Counters: OrderBook Match/Sweep (500K resting) ===
+  Operations:       1000
+  CPU cycles              0 (0.00 per op)
+  Instructions            0 (0.00 per op)
+  LLC misses              0 (0.00 per op)
+  Branch misses           0 (0.00 per op)
+  L1D misses              0 (0.00 per op)
+  L2/LLC read misses      0 (0.00 per op)
+  DTLB misses             0 (0.00 per op)
+  ITLB misses             0 (0.00 per op)

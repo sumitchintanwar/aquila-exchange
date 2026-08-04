@@ -1,0 +1,14 @@
+╔══════════════════════════════════════════════════════╗
+║  Aquila Exchange — Regression Benchmark Runner       ║
+╚══════════════════════════════════════════════════════╝
+  commit: 2884ace  branch: master
+  Appending results to: docs/metrics/regression_history.jsonl
+
+[regression] orderbook_insert
+[regression] orderbook_cancel
+[regression] orderbook_match
+[regression] risk_validation
+[regression] wal_append_async
+[regression] snapshot_save_50k
+
+Done. Results appended to docs/metrics/regression_history.jsonl

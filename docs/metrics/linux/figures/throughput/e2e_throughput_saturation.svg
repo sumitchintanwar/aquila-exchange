@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%" style="background-color: #0b0f19; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <text x="40" y="45" fill="#f8fafc" font-size="20" font-weight="700">End-to-End Pipeline Throughput Saturation</text>
+  <text x="40" y="70" fill="#94a3b8" font-size="13">Measured throughput (Million ops/sec) vs. target load on a single isolated core</text>
+
+  <!-- Y-Axis (0 to 20 M ops/s) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="120" y1="360" x2="720" y2="360"/>
+    <line x1="120" y1="300" x2="720" y2="300"/>
+    <line x1="120" y1="240" x2="720" y2="240"/>
+    <line x1="120" y1="180" x2="720" y2="180"/>
+    <line x1="120" y1="120" x2="720" y2="120"/>
+  </g>
+  <g fill="#64748b" font-size="11" text-anchor="end">
+    <text x="105" y="364">0 M</text>
+    <text x="105" y="304">5 M</text>
+    <text x="105" y="244">10 M</text>
+    <text x="105" y="184">15 M</text>
+    <text x="105" y="124">20 M</text>
+  </g>
+
+  <!-- Bars (Width 60) -->
+  <!-- 1K: 17.78M -> height = 17.78 * 12 = 213.36, y = 360 - 213.36 = 146.64 -->
+  <rect x="150" y="146.6" width="55" height="213.4" rx="4" fill="#38bdf8"/>
+  <text x="177" y="135" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">17.78M</text>
+  <text x="177" y="380" fill="#94a3b8" font-size="11" text-anchor="middle">1K Target</text>
+
+  <!-- 10K: 18.28M -> height = 18.28 * 12 = 219.36, y = 140.64 -->
+  <rect x="245" y="140.6" width="55" height="219.4" rx="4" fill="#38bdf8"/>
+  <text x="272" y="130" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">18.28M</text>
+  <text x="272" y="380" fill="#94a3b8" font-size="11" text-anchor="middle">10K Target</text>
+
+  <!-- 100K: 18.41M -> height = 220.92, y = 139.08 -->
+  <rect x="340" y="139.1" width="55" height="220.9" rx="4" fill="#34d399"/>
+  <text x="367" y="128" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">18.41M (Peak)</text>
+  <text x="367" y="380" fill="#94a3b8" font-size="11" text-anchor="middle">100K Target</text>
+
+  <!-- 1M: 18.36M -> height = 220.32, y = 139.68 -->
+  <rect x="435" y="139.7" width="55" height="220.3" rx="4" fill="#38bdf8"/>
+  <text x="462" y="129" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">18.36M</text>
+  <text x="462" y="380" fill="#94a3b8" font-size="11" text-anchor="middle">1M Target</text>
+
+  <!-- 5M: 17.83M -> height = 213.96, y = 146.04 -->
+  <rect x="530" y="146.0" width="55" height="214.0" rx="4" fill="#38bdf8"/>
+  <text x="557" y="135" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">17.83M</text>
+  <text x="557" y="380" fill="#94a3b8" font-size="11" text-anchor="middle">5M Target</text>
+
+  <!-- 10M: 17.06M -> height = 204.72, y = 155.28 -->
+  <rect x="625" y="155.3" width="55" height="204.7" rx="4" fill="#818cf8"/>
+  <text x="652" y="144" fill="#818cf8" font-size="11" font-weight="700" text-anchor="middle">17.06M</text>
+  <text x="652" y="380" fill="#94a3b8" font-size="11" text-anchor="middle">10M Target</text>
+
+  <!-- Saturation plateau line -->
+  <line x1="150" y1="139.1" x2="680" y2="139.1" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="690" y="143" fill="#f59e0b" font-size="11" font-weight="600">Peak Capacity ~18.4M ops/sec</text>
+
+  <!-- Footer -->
+  <text x="40" y="440" fill="#64748b" font-size="11">Sustained throughput plateau indicates linear scalability with zero pipeline backpressure under saturation.</text>
+</svg>

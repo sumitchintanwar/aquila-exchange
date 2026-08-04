@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%" style="background-color: #0b0f19; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <text x="40" y="45" fill="#f8fafc" font-size="20" font-weight="700">Cold Start vs. Warm Replay Latency</text>
+  <text x="40" y="70" fill="#94a3b8" font-size="13">State rehydration duration for 500,000 WAL events across cold disk I/O vs. page-cached memory</text>
+
+  <!-- Left Card: Cold Start -->
+  <rect x="50" y="100" width="330" height="310" rx="8" fill="#111827" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="70" y="135" fill="#f43f5e" font-size="16" font-weight="700">Cold Start Recovery</text>
+  <text x="70" y="155" fill="#94a3b8" font-size="12">Uncached filesystem read + state rebuild</text>
+
+  <rect x="70" y="180" width="290" height="80" rx="6" fill="#1f2937"/>
+  <text x="90" y="215" fill="#f8fafc" font-size="24" font-weight="700">513.0 ms</text>
+  <text x="90" y="240" fill="#f43f5e" font-size="12" font-weight="600">Total Wall Time (500K Events)</text>
+
+  <text x="70" y="290" fill="#cbd5e1" font-size="12">• Event Throughput: <tspan fill="#f8fafc" font-weight="600">0.97 M events/sec</tspan></text>
+  <text x="70" y="315" fill="#cbd5e1" font-size="12">• Per-Event Latency: <tspan fill="#f8fafc" font-weight="600">1,026.1 ns / event</tspan></text>
+  <text x="70" y="340" fill="#cbd5e1" font-size="12">• Primary Bottleneck: <tspan fill="#f43f5e" font-weight="600">NVMe / Disk Page Faults</tspan></text>
+  <text x="70" y="385" fill="#94a3b8" font-size="11">Hydrates full order book sequence parity.</text>
+
+  <!-- Right Card: Warm Start -->
+  <rect x="420" y="100" width="330" height="310" rx="8" fill="#111827" stroke="#34d399" stroke-width="1.5"/>
+  <text x="440" y="135" fill="#34d399" font-size="16" font-weight="700">Warm Replay Recovery</text>
+  <text x="440" y="155" fill="#94a3b8" font-size="12">OS page cache resident (10 sample iterations)</text>
+
+  <rect x="440" y="180" width="290" height="80" rx="6" fill="#1f2937"/>
+  <text x="460" y="215" fill="#34d399" font-size="24" font-weight="700">122.88 ms</text>
+  <text x="460" y="240" fill="#34d399" font-size="12" font-weight="600">Median Wall Time (4.17x Faster)</text>
+
+  <text x="440" y="290" fill="#cbd5e1" font-size="12">• Event Throughput: <tspan fill="#f8fafc" font-weight="600">4.07 M events/sec</tspan></text>
+  <text x="440" y="315" fill="#cbd5e1" font-size="12">• Per-Event Latency: <tspan fill="#f8fafc" font-weight="600">245.8 ns / event</tspan></text>
+  <text x="440" y="340" fill="#cbd5e1" font-size="12">• Variance / Jitter: <tspan fill="#34d399" font-weight="600">± 78.8 µs (stddev)</tspan></text>
+  <text x="440" y="385" fill="#34d399" font-size="11" font-weight="600">Deterministic recovery under memory residency.</text>
+</svg>

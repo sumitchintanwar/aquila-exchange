@@ -36,6 +36,11 @@ public:
         samples_.push_back(ns);
     }
 
+    // Merge another LatencyStats instance into this one (for post-join aggregation).
+    void merge(const LatencyStats& other) {
+        samples_.insert(samples_.end(), other.samples_.begin(), other.samples_.end());
+    }
+
     // Clear all samples (reuse the object across runs).
     void reset() noexcept { samples_.clear(); }
 
@@ -203,5 +208,16 @@ struct ScopedSample {
 
     ~ScopedSample() noexcept { stats.record(now_ns() - start); }
 };
+
+// Compiler barrier to prevent dead-code elimination
+template <typename T>
+inline void do_not_optimize(T&& val) noexcept {
+#if defined(__GNUC__) || defined(__clang__)
+    asm volatile("" : "+r,m"(val) : : "memory");
+#else
+    volatile auto sink = val;
+    (void)sink;
+#endif
+}
 
 } // namespace hft::bench

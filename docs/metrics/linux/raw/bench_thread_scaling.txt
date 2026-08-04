@@ -1,0 +1,13 @@
+╔══════════════════════════════════════════════════════╗
+║  Aquila Exchange — Level 2 Thread Scaling Benchmark  ║
+╚══════════════════════════════════════════════════════╝
+  Measures producer-to-consumer SPSC queue throughput vs thread count.
+
+Threads   N Orders      Tput (M ops/s)  p50 (ns)      p99 (ns)      p99.9 (ns)
+----------------------------------------------------------------------------------
+1         2000000       10.28           19.0          74.0          87.0
+2         2000000       20.52           19.0          68.0          905.0
+4         2000000       19.62           20.0          60.0          77.0
+8         2000000       21.92           19.0          60.0          98.0
+  threads=16 (skipped: exceeds logical CPU count 8)
+  threads=32 (skipped: exceeds logical CPU count 8)

@@ -1,0 +1,24 @@
+unit_test_integrity 2 0.000854713
+unit_test_itch 2 0.000701158
+unit_test_order_book 2 0.00174999
+unit_test_ouch 2 0.000718155
+unit_test_properties 2 9.47305
+unit_test_recovery_client 2 0.00538313
+unit_test_risk 2 0.0027588
+unit_test_session 2 0.000941059
+unit_test_sharding 2 0.625788
+unit_test_soupbintcp 2 0.00146786
+unit_test_tcp_framer 2 0.0607749
+unit_test_tcp_parser 2 0.000760394
+unit_test_tcp_sender 2 0.336362
+unit_test_validator 2 0.00155799
+unit_test_wal 2 0.142831
+integration_test_core 2 0.000998884
+integration_test_crash_recovery 2 0.00110465
+integration_test_publisher 2 0.000849448
+integration_test_replay 2 0.124534
+integration_test_snapshot 2 0.00118711
+chaos_test_chaos_storage 2 0.143799
+chaos_test_differential 2 0.0209502
+chaos_test_stress 2 1.11227
+---

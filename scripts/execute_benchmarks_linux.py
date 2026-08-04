@@ -11,6 +11,8 @@ from datetime import datetime
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 METRICS_DIR = os.path.join(ROOT_DIR, "docs", "metrics")
+LINUX_DIR = os.path.join(METRICS_DIR, "linux")
+LINUX_RAW_DIR = os.path.join(LINUX_DIR, "raw")
 LATEST_DIR = os.path.join(METRICS_DIR, "latest")
 ARCHIVE_BASE = os.path.join(METRICS_DIR, "archive")
 REGRESSION_HISTORY_PATH = os.path.join(METRICS_DIR, "regression_history.jsonl")
@@ -63,7 +65,7 @@ def discover_benchmarks():
     for d in search_dirs:
         full_d = os.path.join(ROOT_DIR, d)
         if os.path.exists(full_d):
-            for file in os.listdir(full_d):
+            for file in sorted(os.listdir(full_d)):
                 filepath = os.path.join(full_d, file)
                 if os.path.isfile(filepath) and os.access(filepath, os.X_OK):
                     if file.startswith("bench_"):
@@ -73,9 +75,6 @@ def discover_benchmarks():
 def execute_benchmarks(benchmarks):
     results = []
     print(f"\n=== Execute {len(benchmarks)} Benchmarks ===")
-    
-    # Try to use numactl if available to bind to physical core 2 (as an example)
-    has_numactl = (subprocess.run(["which", "numactl"], capture_output=True).returncode == 0)
     
     for b in benchmarks:
         print(f"Running {b}...")
@@ -91,12 +90,7 @@ def execute_benchmarks(benchmarks):
         
         start_time = time.time()
         try:
-            cmd = []
-            if has_numactl:
-                # Bind to NUMA node 0, CPU core 2
-                cmd = ["numactl", "--cpunodebind=0", "--physcpubind=2", f"./{b}"]
-            else:
-                cmd = [f"./{b}"]
+            cmd = [f"./{b}"]
                 
             proc = run_cmd(cmd, timeout=300)
             res_dict["duration_s"] = time.time() - start_time
@@ -128,13 +122,16 @@ def main():
     
     os.makedirs(METRICS_DIR, exist_ok=True)
     os.makedirs(LATEST_DIR, exist_ok=True)
+    os.makedirs(LINUX_DIR, exist_ok=True)
+    os.makedirs(LINUX_RAW_DIR, exist_ok=True)
     timestamp_str = datetime.utcnow().strftime("%Y-%m-%d_%H-%M-%S")
     archive_dir = os.path.join(ARCHIVE_BASE, timestamp_str)
     os.makedirs(archive_dir, exist_ok=True)
     
     hw_metadata = collect_hardware_metadata()
-    with open(os.path.join(LATEST_DIR, "hardware.json"), "w") as f:
-        json.dump(hw_metadata, f, indent=2)
+    for target_dir in [LATEST_DIR, LINUX_DIR]:
+        with open(os.path.join(target_dir, "hardware.json"), "w") as f:
+            json.dump(hw_metadata, f, indent=2)
         
     benchmarks = discover_benchmarks()
     if not benchmarks:
@@ -144,22 +141,31 @@ def main():
     results = execute_benchmarks(benchmarks)
     
     print("\n=== Generating Reports ===")
-    with open(os.path.join(LATEST_DIR, "benchmark_results.json"), "w") as f:
-        json.dump(results, f, indent=2)
-        
-    with open(os.path.join(LATEST_DIR, "benchmark_results.csv"), "w", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(["Benchmark", "Status", "Duration(s)", "ExitCode", "Reason"])
-        for r in results:
-            writer.writerow([r["name"], r["status"], f"{r['duration_s']:.2f}", r["exit_code"], r["reason"]])
+    for target_dir in [LATEST_DIR, LINUX_DIR]:
+        with open(os.path.join(target_dir, "benchmark_results.json"), "w") as f:
+            json.dump(results, f, indent=2)
             
-    with open(os.path.join(LATEST_DIR, "benchmark.log"), "w", encoding="utf-8") as f_all, \
-         open(os.path.join(LATEST_DIR, "benchmark_failures.log"), "w", encoding="utf-8") as f_fail:
-         for r in results:
-             f_all.write(f"=== {r['name']} ({r['status']}) ===\nReason: {r['reason']}\n{r['stdout']}\n{r['stderr']}\n\n")
-             if r["status"] != "PASS":
-                 f_fail.write(f"=== {r['name']} ===\nReason: {r['reason']}\n\n")
-                 
+        with open(os.path.join(target_dir, "benchmark_results.csv"), "w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["Benchmark", "Status", "Duration(s)", "ExitCode", "Reason"])
+            for r in results:
+                writer.writerow([r["name"], r["status"], f"{r['duration_s']:.2f}", r["exit_code"], r["reason"]])
+                
+        with open(os.path.join(target_dir, "benchmark.log"), "w", encoding="utf-8") as f_all, \
+             open(os.path.join(target_dir, "benchmark_failures.log"), "w", encoding="utf-8") as f_fail:
+            for r in results:
+                f_all.write(f"=== {r['name']} ({r['status']}) ===\nReason: {r['reason']}\n{r['stdout']}\n{r['stderr']}\n\n")
+                if r["status"] != "PASS":
+                    f_fail.write(f"=== {r['name']} ===\nReason: {r['reason']}\n\n")
+                    
+    # Write individual raw outputs to docs/metrics/linux/raw/
+    for r in results:
+        raw_path = os.path.join(LINUX_RAW_DIR, f"{r['name']}.txt")
+        with open(raw_path, "w", encoding="utf-8") as f_raw:
+            f_raw.write(r["stdout"])
+            if r["stderr"]:
+                f_raw.write("\n--- STDERR ---\n" + r["stderr"])
+                  
     total_time = time.time() - start_total
     pass_count = sum(1 for r in results if r["status"] == "PASS")
     fail_count = len(results) - pass_count
@@ -186,13 +192,16 @@ def main():
     for r in results:
         summary_md += f"| `{r['name']}` | {r['status']} | {r['duration_s']:.2f} | {r['reason']} |\n"
         
-    with open(os.path.join(LATEST_DIR, "benchmark_summary.md"), "w", encoding="utf-8") as f:
-        f.write(summary_md)
+    for target_dir in [LATEST_DIR, LINUX_DIR]:
+        with open(os.path.join(target_dir, "benchmark_summary.md"), "w", encoding="utf-8") as f:
+            f.write(summary_md)
         
     for file in os.listdir(LATEST_DIR):
-        shutil.copy(os.path.join(LATEST_DIR, file), os.path.join(archive_dir, file))
+        src = os.path.join(LATEST_DIR, file)
+        if os.path.isfile(src):
+            shutil.copy(src, os.path.join(archive_dir, file))
                 
-    print(f"\nAll files automatically generated in: {LATEST_DIR}")
+    print(f"\nAll files automatically updated in:\n  - {LINUX_DIR}\n  - {LATEST_DIR}")
     sys.exit(0)
 
 if __name__ == "__main__":

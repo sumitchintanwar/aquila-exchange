@@ -60,12 +60,12 @@ set(FUZZ_TESTS
     fuzz_engine
 )
 
-foreach(TEST_NAME IN LISTS FUZZ_TESTS)
-    add_executable(${TEST_NAME} support/${TEST_NAME}.cpp)
-    target_link_libraries(${TEST_NAME} PRIVATE core_lib)
-    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    foreach(TEST_NAME IN LISTS FUZZ_TESTS)
+        add_executable(${TEST_NAME} support/${TEST_NAME}.cpp)
+        target_link_libraries(${TEST_NAME} PRIVATE core_lib)
         target_compile_options(${TEST_NAME} PRIVATE -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer)
         target_link_options(${TEST_NAME} PRIVATE -fsanitize=fuzzer,address,undefined)
         target_compile_definitions(${TEST_NAME} PRIVATE LIBFUZZER_ENABLED)
-    endif()
-endforeach()
+    endforeach()
+endif()

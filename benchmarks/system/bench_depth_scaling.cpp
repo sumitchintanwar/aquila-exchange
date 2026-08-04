@@ -6,11 +6,11 @@
 //
 //   A. Price level scaling — vary the number of distinct price levels that
 //      are active in the book (10, 100, 1K, 10K).
-//      Each level has a fixed depth of 100 orders.
+//      Each level has a fixed depth of 100 orders (up to 1,000,000 total orders).
 //
 //   B. Order depth scaling — vary the number of orders queued at each price
-//      level (10, 100, 1K, 10K, 100K).
-//      Fixed at 100 active price levels.
+//      level (10, 100, 1K, 10K).
+//      Fixed at 100 active price levels (up to 1,000,000 total orders).
 //
 // For each configuration we benchmark:
 //   - Insert latency
@@ -32,6 +32,7 @@ using namespace hft::core;
 using namespace hft::bench;
 
 constexpr size_t MAX_TICKS = 200'000;
+constexpr size_t MAX_ORDERS_CAP = 1'200'000;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Helpers
@@ -47,16 +48,15 @@ static void bench_price_level_scaling() {
     std::cout << "\n=== A. Price Level Scaling (depth=100 per level) ===\n";
 
     constexpr size_t DEPTH_PER_LEVEL = 100;
-    constexpr size_t POOL_CAP        = 110'000;   // levels * depth + headroom
 
     for (size_t n_levels : {10UL, 100UL, 1'000UL, 10'000UL}) {
         size_t total = n_levels * DEPTH_PER_LEVEL;
-        if (total > POOL_CAP) {
-            std::cout << "  price_levels=" << n_levels << "  (skipped: exceeds static pool cap)\n";
+        if (total > MAX_ORDERS_CAP) {
+            std::cout << "  price_levels=" << n_levels << "  (skipped: exceeds capacity)\n";
             continue;
         }
-        
-        auto slab = std::make_unique<SlabAllocator<Order, POOL_CAP>>();
+
+        auto slab = std::make_unique<SlabAllocator<Order, MAX_ORDERS_CAP>>();
         auto book = std::make_unique<Book>();
 
         std::vector<Order*> orders;
@@ -110,19 +110,17 @@ static void bench_order_depth_scaling() {
     std::cout << "\n=== B. Order Depth Scaling (100 price levels fixed) ===\n";
 
     constexpr size_t N_LEVELS = 100;
-    constexpr size_t POOL_CAP = 110'000;
 
-    for (size_t depth : {10UL, 100UL, 1'000UL, 10'000UL, 100'000UL}) {
-        if (depth * N_LEVELS > POOL_CAP) {
-            // Scale the pool dynamically — use a heap-allocated dummy to report
-            std::cout << "  depth=" << depth << "  (skipped: exceeds static pool cap)\n";
+    for (size_t depth : {10UL, 100UL, 1'000UL, 10'000UL}) {
+        size_t total = N_LEVELS * depth;
+        if (total > MAX_ORDERS_CAP) {
+            std::cout << "  depth=" << depth << "  (skipped: exceeds capacity)\n";
             continue;
         }
 
-        auto slab = std::make_unique<SlabAllocator<Order, POOL_CAP>>();
+        auto slab = std::make_unique<SlabAllocator<Order, MAX_ORDERS_CAP>>();
         auto book = std::make_unique<Book>();
 
-        size_t total = N_LEVELS * depth;
         std::vector<Order*> orders;
         orders.reserve(total);
 
@@ -165,7 +163,7 @@ static void bench_order_depth_scaling() {
         auto ri = ins.compute();
         auto rm = mat.compute();
         std::cout << "\n  depth=" << std::setw(7) << depth
-                  << "  levels=" << N_LEVELS << "\n";
+                  << "  levels=" << N_LEVELS << "  total_orders=" << total << "\n";
         std::cout << "  Insert p50=" << std::fixed << std::setprecision(1)
                   << ri.p50_ns << "ns  p99=" << ri.p99_ns << "ns\n";
         std::cout << "  Match  p50=" << rm.p50_ns << "ns  p99=" << rm.p99_ns

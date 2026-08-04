@@ -57,8 +57,13 @@ static void run_thread_tier(size_t n_threads) {
         queues[i] = std::make_unique<WorkQueue>();
     }
 
-    // Shared consumer stats (aggregated across all queues)
-    LatencyStats stats(actual_total);
+    // Thread-isolated stats to eliminate data races and cache-line bouncing during measurement
+    std::vector<LatencyStats> producer_stats;
+    producer_stats.reserve(n_threads);
+    for (size_t i = 0; i < n_threads; ++i) {
+        producer_stats.emplace_back(orders_per_thread);
+    }
+
     std::atomic<size_t> consumers_done{0};
     std::atomic<bool>   start_flag{false};
     std::atomic<size_t> total_produced{0};
@@ -82,7 +87,7 @@ static void run_thread_tier(size_t n_threads) {
         }
     });
 
-    // Producer threads — each pushes orders_per_thread items
+    // Producer threads — each pushes orders_per_thread items with thread-local timing
     std::vector<std::thread> producers;
     producers.reserve(n_threads);
     for (size_t t = 0; t < n_threads; ++t) {
@@ -102,7 +107,7 @@ static void run_thread_tier(size_t n_threads) {
                     // Back-pressure: spin until there is space
                     std::this_thread::yield();
                 }
-                stats.record(now_ns() - t0);
+                producer_stats[t].record(now_ns() - t0);
             }
             total_produced.fetch_add(orders_per_thread, std::memory_order_relaxed);
         });
@@ -116,10 +121,16 @@ static void run_thread_tier(size_t n_threads) {
     consumer.join();
     uint64_t wall_end = now_ns();
 
+    // Aggregate thread-isolated stats without concurrency overhead
+    LatencyStats aggregate_stats(actual_total);
+    for (size_t t = 0; t < n_threads; ++t) {
+        aggregate_stats.merge(producer_stats[t]);
+    }
+
     double elapsed_s = static_cast<double>(wall_end - wall_start) / 1e9;
     double tput_mops = static_cast<double>(actual_total) / elapsed_s / 1e6;
 
-    auto rpt = stats.compute();
+    auto rpt = aggregate_stats.compute();
     std::cout << std::left
               << std::setw(10) << n_threads
               << std::setw(14) << actual_total

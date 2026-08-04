@@ -1,0 +1,18 @@
+{
+  "os": "Ubuntu 22.04.5 LTS",
+  "kernel": "6.8.0-90-generic",
+  "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "logical_cpus": 1,
+  "physical_cores": "4",
+  "smt": "1",
+  "base_freq_ghz": "3800.000",
+  "freq_governor": "performance",
+  "numa": "available: 1 nodes (0)",
+  "hugepages": "0",
+  "compiler": "Ubuntu clang version 14.0.0-1ubuntu1.1",
+  "compiler_flags": "-O3 -march=native",
+  "cpp_std": "C++20",
+  "ts": "2026-08-04T19:17:14.631293Z",
+  "commit": "2884ace",
+  "branch": "master"
+}

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%" style="background-color: #0b0f19; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <text x="40" y="45" fill="#f8fafc" font-size="20" font-weight="700">OUCH &amp; ITCH Protocol Codec Latencies</text>
+  <text x="40" y="70" fill="#94a3b8" font-size="13">Zero-copy binary struct serialization and deserialization (N = 2,000,000 samples each)</text>
+
+  <!-- Legend -->
+  <rect x="520" y="30" width="14" height="14" rx="3" fill="#38bdf8"/>
+  <text x="542" y="42" fill="#cbd5e1" font-size="12">p50 (Median)</text>
+  <rect x="630" y="30" width="14" height="14" rx="3" fill="#818cf8"/>
+  <text x="652" y="42" fill="#cbd5e1" font-size="12">p90</text>
+  <rect x="700" y="30" width="14" height="14" rx="3" fill="#f43f5e"/>
+  <text x="722" y="42" fill="#cbd5e1" font-size="12">p99</text>
+
+  <!-- Grid lines -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="240" y1="100" x2="740" y2="100"/>
+    <line x1="240" y1="165" x2="740" y2="165"/>
+    <line x1="240" y1="230" x2="740" y2="230"/>
+    <line x1="240" y1="295" x2="740" y2="295"/>
+    <line x1="240" y1="360" x2="740" y2="360"/>
+  </g>
+
+  <!-- Scale (0 to 50 ns, 1ns = 10px) -->
+  <g stroke="#334155" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="240" y1="100" x2="240" y2="385"/>
+    <line x1="340" y1="100" x2="340" y2="385"/>
+    <line x1="440" y1="100" x2="440" y2="385"/>
+    <line x1="540" y1="100" x2="540" y2="385"/>
+    <line x1="640" y1="100" x2="640" y2="385"/>
+    <line x1="740" y1="100" x2="740" y2="385"/>
+  </g>
+  <g fill="#64748b" font-size="11" text-anchor="middle">
+    <text x="240" y="410">0 ns</text>
+    <text x="340" y="410">10 ns</text>
+    <text x="440" y="410">20 ns</text>
+    <text x="540" y="410">30 ns</text>
+    <text x="640" y="410">40 ns</text>
+    <text x="740" y="410">50 ns</text>
+  </g>
+
+  <!-- 1. SoupBinTCP Frame Parse -->
+  <text x="225" y="125" fill="#f1f5f9" font-size="12" font-weight="600" text-anchor="end">SoupBinTCP Parse</text>
+  <rect x="240" y="110" width="240" height="8" rx="2" fill="#38bdf8"/>
+  <rect x="240" y="120" width="370" height="8" rx="2" fill="#818cf8"/>
+  <rect x="240" y="130" width="390" height="8" rx="2" fill="#f43f5e"/>
+  <text x="490" y="118" fill="#38bdf8" font-size="11">p50: 24ns | p99: 39ns</text>
+
+  <!-- 2. OUCH Serialize -->
+  <text x="225" y="190" fill="#f1f5f9" font-size="12" font-weight="600" text-anchor="end">OUCH Serialize</text>
+  <rect x="240" y="175" width="220" height="8" rx="2" fill="#38bdf8"/>
+  <rect x="240" y="185" width="230" height="8" rx="2" fill="#818cf8"/>
+  <rect x="240" y="195" width="240" height="8" rx="2" fill="#f43f5e"/>
+  <text x="470" y="183" fill="#38bdf8" font-size="11">p50: 22ns | p99: 24ns</text>
+
+  <!-- 3. OUCH Deserialize -->
+  <text x="225" y="255" fill="#f1f5f9" font-size="12" font-weight="600" text-anchor="end">OUCH Deserialize</text>
+  <rect x="240" y="240" width="160" height="8" rx="2" fill="#38bdf8"/>
+  <rect x="240" y="250" width="170" height="8" rx="2" fill="#818cf8"/>
+  <rect x="240" y="260" width="180" height="8" rx="2" fill="#f43f5e"/>
+  <text x="410" y="248" fill="#38bdf8" font-size="11">p50: 16ns | p99: 18ns</text>
+
+  <!-- 4. ITCH Serialize -->
+  <text x="225" y="320" fill="#f1f5f9" font-size="12" font-weight="600" text-anchor="end">ITCH Serialize</text>
+  <rect x="240" y="305" width="170" height="8" rx="2" fill="#38bdf8"/>
+  <rect x="240" y="315" width="170" height="8" rx="2" fill="#818cf8"/>
+  <rect x="240" y="325" width="180" height="8" rx="2" fill="#f43f5e"/>
+  <text x="420" y="313" fill="#38bdf8" font-size="11">p50: 17ns | p99: 18ns</text>
+
+  <!-- 5. ITCH Deserialize -->
+  <text x="225" y="385" fill="#f1f5f9" font-size="12" font-weight="600" text-anchor="end">ITCH Deserialize</text>
+  <rect x="240" y="370" width="160" height="8" rx="2" fill="#38bdf8"/>
+  <rect x="240" y="380" width="170" height="8" rx="2" fill="#818cf8"/>
+  <rect x="240" y="390" width="180" height="8" rx="2" fill="#f43f5e"/>
+  <text x="410" y="378" fill="#38bdf8" font-size="11">p50: 16ns | p99: 18ns</text>
+
+  <!-- Footer -->
+  <text x="40" y="445" fill="#64748b" font-size="11">Zero-copy byte-casting with `__builtin_bswap` enables 16ns parsing without memory allocation.</text>
+</svg>

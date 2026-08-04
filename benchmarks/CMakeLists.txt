@@ -82,7 +82,6 @@ if (benchmark_FOUND)
 else()
     message(STATUS "Google Benchmark not found. Compiling system/regression benchmarks only.")
 
-    # ── System + Regression benchmarks compile without Google Benchmark ──────
     set(SYSTEM_BENCHMARKS
         bench_e2e_pipeline
         bench_order_mix
@@ -96,6 +95,7 @@ else()
         bench_thread_scaling
         bench_failure_recovery
         bench_differential
+        bench_allocator_pressure
     )
 
     foreach(BENCH_NAME IN LISTS SYSTEM_BENCHMARKS)

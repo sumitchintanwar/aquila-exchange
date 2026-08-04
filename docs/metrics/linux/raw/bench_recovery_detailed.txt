@@ -1,0 +1,109 @@
+╔══════════════════════════════════════════════════════╗
+║  Aquila Exchange — Level 2 Recovery Benchmark        ║
+╚══════════════════════════════════════════════════════╝
+  All metrics are measured values on this benchmark platform.
+  No projected or estimated figures.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+
+=== Cold Start Recovery (500000 WAL entries) ===
+  Elapsed:    0.977 s
+  Events:     500000
+  Throughput: 0.51 M events/sec
+  Latency/ev: 1953.9 ns
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+
+=== Warm Start Recovery (10 reps, 500000 entries each) ===
+
+┌─────────────────────────────────────────────────────┐
+│  Warm WAL Replay Latency
+│  N = 10 samples
+├─────────────────────────────────────────────────────┤
+│  min           47.979 ms
+│  max           51.342 ms
+│  mean          50.809 ms
+│  median (p50)  51.132 ms
+│  stddev        954.810 µs
+│  variance      911662926412.60 ns²
+├─────────────────────────────────────────────────────┤
+│  p50           51.132 ms
+│  p90           51.316 ms
+│  p95           51.329 ms
+│  p99           51.339 ms
+│  p99.9         51.342 ms
+│  p99.99        51.342 ms
+└─────────────────────────────────────────────────────┘
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+[SNAPSHOT] Verified and Hydrated GSN: 1000
+
+┌─────────────────────────────────────────────────────┐
+│  Snapshot Restore Latency (50000 orders)
+│  N = 20 samples
+├─────────────────────────────────────────────────────┤
+│  min           227.841 µs
+│  max           307.106 µs
+│  mean          241.327 µs
+│  median (p50)  231.930 µs
+│  stddev        20.321 µs
+│  variance      412958421.89 ns²
+├─────────────────────────────────────────────────────┤
+│  p50           231.930 µs
+│  p90           257.036 µs
+│  p95           285.612 µs
+│  p99           302.807 µs
+│  p99.9         306.676 µs
+│  p99.99        307.063 µs
+└─────────────────────────────────────────────────────┘
+
+=== WAL Replay Throughput Scaling ===
+WAL Entries     File Size       M events/sec        ns/event
+--------------------------------------------------------------------
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 10000 contiguous events.
+10000           878 KB          3.02                331.2
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 100000 contiguous events.
+100000          8789 KB         0.57                1749.3
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 500000 contiguous events.
+500000          43945 KB        0.43                2333.1
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 1000000 contiguous events.
+1000000         87890 KB        0.40                2470.6

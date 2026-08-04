@@ -1,0 +1,296 @@
+╔══════════════════════════════════════════════════════╗
+║  Aquila Exchange — Level 2 Failure Recovery Bench    ║
+╚══════════════════════════════════════════════════════╝
+  All recovery times are MEASURED on this platform.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 99998 contiguous events.
+
+=== Crash Recovery (WAL truncated by 100 bytes) ===
+  WAL entries written: 100000
+  Valid entries replayed: 99998
+
+┌─────────────────────────────────────────────────────┐
+│  Crash Recovery Replay Latency
+│  N = 20 samples
+├─────────────────────────────────────────────────────┤
+│  min           23.389 ms
+│  max           295.424 ms
+│  mean          38.290 ms
+│  median (p50)  24.218 ms
+│  stddev        59.015 ms
+│  variance      3482811904754340.50 ns²
+├─────────────────────────────────────────────────────┤
+│  p50           24.218 ms
+│  p90           28.699 ms
+│  p95           43.639 ms
+│  p99           245.067 ms
+│  p99.9         290.388 ms
+│  p99.99        294.921 ms
+└─────────────────────────────────────────────────────┘
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 11 contiguous events.
+
+=== Corruption Detection (single byte-flip at offset 1024) ===
+  WAL entries written: 50000
+  Valid entries before corruption: 11
+  (Replayer stops at first CRC32 failure)
+
+┌─────────────────────────────────────────────────────┐
+│  Corruption Detection Replay Latency
+│  N = 20 samples
+├─────────────────────────────────────────────────────┤
+│  min           177.076 µs
+│  max           11.326 ms
+│  mean          1.091 ms
+│  median (p50)  203.579 µs
+│  stddev        2.691 ms
+│  variance      7243289722709.65 ns²
+├─────────────────────────────────────────────────────┤
+│  p50           203.579 µs
+│  p90           1.186 ms
+│  p95           6.517 ms
+│  p99           10.364 ms
+│  p99.9         11.230 ms
+│  p99.99        11.316 ms
+└─────────────────────────────────────────────────────┘
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+[RECOVERY] WAL Header validated. Version 1
+[RECOVERY] Successfully recovered 59999 contiguous events.
+
+=== Truncation Recovery (WAL truncated to 60% of size) ===
+  WAL entries written: 100000
+  Valid entries replayed: 59999
+
+┌─────────────────────────────────────────────────────┐
+│  Truncation Recovery Replay Latency
+│  N = 20 samples
+├─────────────────────────────────────────────────────┤
+│  min           14.132 ms
+│  max           87.884 ms
+│  mean          18.666 ms
+│  median (p50)  14.587 ms
+│  stddev        15.942 ms
+│  variance      254141006769960.19 ns²
+├─────────────────────────────────────────────────────┤
+│  p50           14.587 ms
+│  p90           17.630 ms
+│  p95           23.682 ms
+│  p99           75.044 ms
+│  p99.9         86.600 ms
+│  p99.99        87.756 ms
+└─────────────────────────────────────────────────────┘
+
+--- STDERR ---
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] FATAL: Cryptographic Hash Chain broken! Checksum mismatch.
+           Expected: 1990886173 Found: 3015456276
+           Halting replay exactly before corruption.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.
+[RECOVERY] WARNING: Torn Payload detected at EOF. Halting replay safely.

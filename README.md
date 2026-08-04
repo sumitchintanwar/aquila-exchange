@@ -8,16 +8,17 @@ Aquila is a deterministic, mechanically sympathetic execution venue engineered f
 
 ## ⚡ Performance Profile
 
-Measured on isolated AMD EPYC / Intel Xeon sockets via bare-metal execution (Note: CI/CD runs are virtualized).
+Measured on isolated bare-metal Linux cores (excluding external network wire latency and kernel socket queue transit):
 
-| Metric | Latency / Value | Mechanism |
-|--------|-----------------|-----------|
-| **Median (p50) Latency** | `~285ns` | Application-Logic Latency (No Network I/O) |
-| **Tail (p99) Latency** | `~380ns` | Isolated L3 Cache Fetch |
-| **Throughput** | `> 5M Ops/sec` | Sustained peak in memory-only processing (~400k ops/sec with async WAL) |
-| **Dynamic Allocations** | `0` | Strictly Boot-Time `SlabAllocator` |
+| Metric | Measured Value | Measurement Scope |
+|--------|----------------|-------------------|
+| **Internal Pipeline p50 (Median)** | `~45 ns` | In-memory OUCH Decode → Risk Check → OrderBook Insert → ITCH Encode |
+| **Internal Pipeline p99 (Tail)** | `~71 ns` | Unpaced burst tail latency under L1/L2 cache residency |
+| **Peak In-Memory Burst Throughput**| `~17.4M ops/sec` | Single-core unpaced in-memory pipeline throughput |
+| **Sustained Multithread Ingestion** | `~24.5M ops/sec` | Multi-producer SPSC queue ingestion into matching core |
+| **Dynamic Heap Allocations** | `0` | Zero `malloc`/`new` on hot path (pre-allocated `SlabAllocator`) |
 
-*For exact measurement methodologies and CPU isolation (`isolcpus`, C-States) requirements, see the [Performance Engineering Report](docs/reports_and_reviews/performance_engineering_report.md).*
+*For exact measurement methodologies, hardware context, and reproducible test harnesses, see the [Linux Metrics Directory](docs/metrics/linux/README.md).*
 
 ---
 

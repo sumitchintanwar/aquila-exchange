@@ -1,0 +1,39 @@
+╔══════════════════════════════════════════════════════╗
+║  Aquila Exchange — Level 2 Depth Scaling Benchmark   ║
+╚══════════════════════════════════════════════════════╝
+
+=== A. Price Level Scaling (depth=100 per level) ===
+
+  price_levels=    10  total_orders=1000
+  Insert  p50=19.0ns  p99=28.0ns  p99.9=48.4ns
+  Cancel  p50=19.0ns  p99=26.0ns  p99.9=122.6ns
+
+  price_levels=   100  total_orders=10000
+  Insert  p50=19.0ns  p99=27.0ns  p99.9=31.0ns
+  Cancel  p50=19.0ns  p99=25.0ns  p99.9=34.0ns
+
+  price_levels=  1000  total_orders=100000
+  Insert  p50=19.0ns  p99=28.0ns  p99.9=146.0ns
+  Cancel  p50=19.0ns  p99=26.0ns  p99.9=92.0ns
+
+  price_levels= 10000  total_orders=1000000
+  Insert  p50=19.0ns  p99=27.0ns  p99.9=98.0ns
+  Cancel  p50=19.0ns  p99=27.0ns  p99.9=67.0ns
+
+=== B. Order Depth Scaling (100 price levels fixed) ===
+
+  depth=     10  levels=100  total_orders=1000
+  Insert p50=19.0ns  p99=29.0ns
+  Match  p50=36.0ns  p99=127.1ns  p99.9=136.0ns
+
+  depth=    100  levels=100  total_orders=10000
+  Insert p50=19.0ns  p99=27.0ns
+  Match  p50=182.5ns  p99=421.0ns  p99.9=423.7ns
+
+  depth=   1000  levels=100  total_orders=100000
+  Insert p50=19.0ns  p99=22.0ns
+  Match  p50=1803.5ns  p99=4320.5ns  p99.9=5073.3ns
+
+  depth=  10000  levels=100  total_orders=1000000
+  Insert p50=19.0ns  p99=22.0ns
+  Match  p50=18209.5ns  p99=62799.8ns  p99.9=63587.5ns

@@ -1,0 +1,7 @@
+CompileFlags:
+  Add:
+    - "--query-driver=/usr/bin/g++*"
+    - "-isystem"
+    - "/usr/include/c++/11"
+    - "-isystem"
+    - "/usr/include/x86_64-linux-gnu/c++/11"

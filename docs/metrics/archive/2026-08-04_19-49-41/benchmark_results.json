@@ -1,0 +1,128 @@
+[
+  {
+    "name": "bench_failure_recovery",
+    "status": "FAIL",
+    "duration_s": 0.0008351802825927734,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_longduration",
+    "status": "FAIL",
+    "duration_s": 0.0008454322814941406,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_differential",
+    "status": "FAIL",
+    "duration_s": 0.0014400482177734375,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_snapshot_detailed",
+    "status": "FAIL",
+    "duration_s": 0.00254058837890625,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_order_mix",
+    "status": "FAIL",
+    "duration_s": 0.0022242069244384766,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_depth_scaling",
+    "status": "FAIL",
+    "duration_s": 0.001859426498413086,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_e2e_pipeline",
+    "status": "FAIL",
+    "duration_s": 0.002575397491455078,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_recovery_detailed",
+    "status": "FAIL",
+    "duration_s": 0.0015325546264648438,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_symbol_scaling",
+    "status": "FAIL",
+    "duration_s": 0.0012850761413574219,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_wal_detailed",
+    "status": "FAIL",
+    "duration_s": 0.0016241073608398438,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_cache_behavior",
+    "status": "FAIL",
+    "duration_s": 0.0011756420135498047,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_thread_scaling",
+    "status": "FAIL",
+    "duration_s": 0.0019505023956298828,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_regression_runner",
+    "status": "FAIL",
+    "duration_s": 0.0012478828430175781,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  },
+  {
+    "name": "bench_network_proto",
+    "status": "FAIL",
+    "duration_s": 0.0014567375183105469,
+    "exit_code": 1,
+    "stdout": "<2> is invalid\n",
+    "stderr": "libnuma: Warning: cpu argument 2 is out of range\n\nusage: numactl [--all | -a] [--interleave= | -i <nodes>] [--preferred= | -p <node>]\n               [--physcpubind= | -C <cpus>] [--cpunodebind= | -N <nodes>]\n               [--membind= | -m <nodes>] [--localalloc | -l] command args ...\n       numactl [--show | -s]\n       numactl [--hardware | -H]\n       numactl [--length | -l <length>] [--offset | -o <offset>] [--shmmode | -M <shmmode>]\n               [--strict | -t]\n               [--shmid | -I <id>] --shm | -S <shmkeyfile>\n               [--shmid | -I <id>] --file | -f <tmpfsfile>\n               [--huge | -u] [--touch | -T] \n               memory policy | --dump | -d | --dump-nodes | -D\n\nmemory policy is --interleave | -i, --preferred | -p, --membind | -m, --localalloc | -l\n<nodes> is a comma delimited list of node numbers or A-B ranges or all.\nInstead of a number a node can also be:\n  netdev:DEV the node connected to network device DEV\n  file:PATH  the node the block device of path is connected to\n  ip:HOST    the node of the network device host routes through\n  block:PATH the node of block device path\n  pci:[seg:]bus:dev[:func] The node of a PCI device\n<cpus> is a comma delimited list of cpu numbers or A-B ranges or all\nall ranges can be inverted with !\nall numbers and ranges can be made cpuset-relative with +\nthe old --cpubind argument is deprecated.\nuse --cpunodebind or --physcpubind instead\n<length> can have g (GB), m (MB) or k (KB) suffixes\n",
+    "reason": "Non-zero exit code (1)"
+  }
+]

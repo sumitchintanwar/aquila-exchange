@@ -183,7 +183,7 @@ static void bench_replay_throughput() {
     double   events_per_sec = static_cast<double>(events_replayed) / elapsed_s;
     double   gb_per_sec = static_cast<double>(file_size) / elapsed_s / 1e9;
 
-    std::cout << "\n=== WAL Replay Throughput ===\n";
+    std::cout << "\n=== WAL Replay Throughput (OS Page-Cached / In-Memory RAM Bandwidth) ===\n";
     std::cout << "  File size:      " << file_size / 1024 / 1024 << " MB\n";
     std::cout << "  Events replayed:" << events_replayed << "\n";
     std::cout << "  Elapsed:        " << std::fixed << std::setprecision(3)

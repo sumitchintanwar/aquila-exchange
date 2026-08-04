@@ -235,8 +235,9 @@ static void bench_matching_counters() {
         bids->insert(o);
     }
 
-    collect_counters("OrderBook Match/Sweep (500K resting)", N, [&]() {
-        for (size_t i = 0; i < 1000; ++i) {
+    constexpr size_t N_MATCH = 1'000;
+    collect_counters("OrderBook Match/Sweep (500K resting)", N_MATCH, [&]() {
+        for (size_t i = 0; i < N_MATCH; ++i) {
             bids->match(100, 5000 + static_cast<uint32_t>(i % 1000));
         }
     });
