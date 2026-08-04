@@ -22,6 +22,9 @@ target_include_directories(core_lib INTERFACE
     $<INSTALL_INTERFACE:include>
 )
 
+find_package(Threads REQUIRED)
+target_link_libraries(core_lib INTERFACE Threads::Threads)
+
 if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
     target_link_libraries(core_lib INTERFACE numa)
 endif()

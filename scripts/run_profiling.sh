@@ -5,8 +5,8 @@
 set -e
 
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-WORKSPACE_DIR="$DIR/../.."
-BIN_TARGET="$WORKSPACE_DIR/build/performance/bench_suite"
+WORKSPACE_DIR="$DIR/.."
+BIN_TARGET="${BIN_TARGET:-$WORKSPACE_DIR/build/benchmarks/bench_e2e_pipeline}"
 FLAMEGRAPH_DIR="$DIR/../tools/FlameGraph"
 OUTPUT_DIR="$DIR/../reports"
 

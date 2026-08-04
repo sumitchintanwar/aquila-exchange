@@ -51,7 +51,8 @@ int main(int argc, char** argv) {
     uint64_t fatal_tick = 15;
 
     // 2. Run doomed engine in a child process which will violently abort()
-    system(".\\test_crash_recovery.exe child");
+    std::string child_cmd = std::string(argv[0]) + " child";
+    system(child_cmd.c_str());
 
     // --- We are now in Disaster Recovery Mode ---
 

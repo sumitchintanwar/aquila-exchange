@@ -12,37 +12,31 @@ jobs:
 
     steps:
     - name: Checkout Code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Setup Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: '3.10'
 
     - name: Fetch Historical JSON Artifacts
-      # In a production environment, this step would use the GitHub API or AWS CLI 
-      # to download the accumulated results.json files from the S3 bucket or previous CI runs.
-      # For now, we simulate this by running the benchmark once to generate a payload.
+      # Runs regression benchmarks to generate fresh payload
       run: |
         sudo apt-get update
-        sudo apt-get install -y cmake clang linux-tools-common linux-tools-generic
+        sudo apt-get install -y build-essential cmake clang libnuma-dev linux-tools-common linux-tools-generic python3
         sudo sysctl -w kernel.perf_event_paranoid=-1 || true
-        mkdir build && cd build
-        cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++
-        cmake --build . -j$(nproc)
-        mkdir -p ../reports
-        ./benchmarks/bench_regression_runner
-        # In a real setup, we would generate a specific JSON out of it, or just use the history file.
+        cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++
+        cmake --build build --target bench_regression_runner -j$(nproc)
+        mkdir -p reports
+        ./build/benchmarks/bench_regression_runner
 
     - name: Compile Interactive HTML Dashboard
       run: |
-        # In a real setup, this would pass multiple JSON files: run1.json run2.json run3.json
-        # Here we just generate the report from history.
         python3 scripts/generate_report.py --out reports/latest_report.md --json reports/latest_summary.json
         python3 scripts/generate_dashboard.py reports/latest_summary.json --out reports/dashboard.html
 
     - name: Upload Dashboard Artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: weekly-dashboard
         path: reports/dashboard.html

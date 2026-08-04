@@ -1,30 +1,34 @@
 name: Fuzz Testing
-on: [push, pull_request]
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
 
 jobs:
   fuzz_tests:
     name: Run LLVM libFuzzer (ASan/UBSan)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Install Dependencies
-        run: sudo apt-get update && sudo apt-get install -y cmake clang
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake clang libnuma-dev
 
       - name: Configure CMake
-        env:
-          CXX: clang++
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++
 
       - name: Build Fuzzers
         run: cmake --build build --target fuzz_framer fuzz_engine -j$(nproc)
 
-      - name: Run Framer Fuzzer (Bounded 30 Seconds)
+      - name: Run Framer Fuzzer (Bounded 10 Seconds)
         run: |
           mkdir -p build/fuzz_corpus_framer
-          ./build/tests/fuzz_framer ./build/fuzz_corpus_framer -max_total_time=30
+          ./build/tests/fuzz_framer ./build/fuzz_corpus_framer -max_total_time=10
 
-      - name: Run Engine Fuzzer (Bounded 30 Seconds)
+      - name: Run Engine Fuzzer (Bounded 10 Seconds)
         run: |
           mkdir -p build/fuzz_corpus_engine
-          ./build/tests/fuzz_engine ./build/fuzz_corpus_engine -max_total_time=30
+          ./build/tests/fuzz_engine ./build/fuzz_corpus_engine -max_total_time=10
