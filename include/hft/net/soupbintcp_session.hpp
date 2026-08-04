@@ -77,6 +77,10 @@ private:
             // We have a full packet. Dispatch it.
             dispatch_packet(header, total_frame_size);
 
+            if (buffer_.empty()) {
+                break; // Session was disconnected during dispatch
+            }
+
             // Shift the buffer (in production, use a circular ring buffer to avoid reallocation)
             buffer_.erase(buffer_.begin(), buffer_.begin() + total_frame_size);
             

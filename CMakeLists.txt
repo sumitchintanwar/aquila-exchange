@@ -22,6 +22,10 @@ target_include_directories(core_lib INTERFACE
     $<INSTALL_INTERFACE:include>
 )
 
+if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_link_libraries(core_lib INTERFACE numa)
+endif()
+
 enable_testing()
 add_subdirectory(tests)
 add_subdirectory(benchmarks)

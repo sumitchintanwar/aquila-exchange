@@ -26,21 +26,24 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y cmake clang linux-tools-common linux-tools-generic
-        sudo sysctl -w kernel.perf_event_paranoid=-1
+        sudo sysctl -w kernel.perf_event_paranoid=-1 || true
         mkdir build && cd build
         cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++
-        make bench_suite -j$(nproc)
-        mkdir -p ../performance/reports
-        ./performance/bench_suite --benchmark_out_format=json --benchmark_out=../performance/reports/results.json
+        cmake --build . -j$(nproc)
+        mkdir -p ../reports
+        ./benchmarks/bench_regression_runner
+        # In a real setup, we would generate a specific JSON out of it, or just use the history file.
 
     - name: Compile Interactive HTML Dashboard
       run: |
         # In a real setup, this would pass multiple JSON files: run1.json run2.json run3.json
-        python3 performance/scripts/generate_dashboard.py performance/reports/results.json --out performance/reports/dashboard.html
+        # Here we just generate the report from history.
+        python3 scripts/generate_report.py --out reports/latest_report.md --json reports/latest_summary.json
+        python3 scripts/generate_dashboard.py reports/latest_summary.json --out reports/dashboard.html
 
     - name: Upload Dashboard Artifact
       uses: actions/upload-artifact@v3
       with:
         name: weekly-dashboard
-        path: performance/reports/dashboard.html
+        path: reports/dashboard.html
         retention-days: 30

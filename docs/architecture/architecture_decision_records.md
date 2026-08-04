@@ -115,7 +115,7 @@
 **Alternatives considered:** 
 - Custom timestamping: Lacks statistical outlier rejection.
 - Catch2 Benchmarks: Less sophisticated than dedicated perf tools.
-**Decision:** Integrate **Google Benchmark** for microbenchmarks. Wrap it in a custom CTest harness (`core/CMakeLists.txt`) to run continuously in CI.
+**Decision:** Integrate **Google Benchmark** for microbenchmarks. Wrap it in a custom CTest harness (`benchmarks/CMakeLists.txt` and `tests/CMakeLists.txt`) to run continuously in CI.
 **Consequences:** Standardized, repeatable metrics (e.g., allocations/ns). Forces engineers to write microbenchmarks for every lock-free data structure.
 **Future considerations:** Emitting benchmark results directly to a Time-Series Database (e.g., InfluxDB) to track latency drift over months.
 

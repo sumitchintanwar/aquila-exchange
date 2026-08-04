@@ -1,0 +1,102 @@
+name: Benchmark Regression Gate
+
+# Triggered on every PR against main and every push to main.
+# Fails the PR if any gated benchmark regresses beyond 5% on p99.
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  regression_gate:
+    name: Performance Regression Gate
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+      with:
+        # Fetch full history so git commit info is available
+        fetch-depth: 0
+
+    - name: Install Dependencies
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y cmake clang libnuma-dev numactl \
+                                linux-tools-common linux-tools-generic python3
+
+    - name: Set CPU Governor to Performance
+      # Reduces jitter in CI VMs. Not a substitute for bare metal.
+      run: |
+        for cpu in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do
+          echo performance | sudo tee $cpu 2>/dev/null || true
+        done
+
+    - name: Enable Hardware PMU Counters
+      # Required for bench_cache_behavior.cpp on Linux.
+      # Note: GitHub Actions runners use virtualized hardware — perf counter
+      # accuracy is limited. For production baseline numbers, use bare metal.
+      run: sudo sysctl -w kernel.perf_event_paranoid=0 || true
+
+    - name: Configure CMake
+      env:
+        CXX: clang++
+      run: |
+        cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-O3 -DNDEBUG -march=native"
+
+    - name: Build Regression Runner
+      run: |
+        cmake --build build --target bench_regression_runner -j$(nproc)
+
+    - name: Run Regression Benchmarks
+      # Pinned to CPU 0, memory node 0 for minimal NUMA jitter.
+      # SMT cannot be disabled on GitHub VMs — noted in hardware context output.
+      run: |
+        mkdir -p docs/metrics
+        numactl --cpunodebind=0 --membind=0 ./build/benchmarks/bench_regression_runner \
+          || ./build/benchmarks/bench_regression_runner  # fallback if numactl unavailable
+
+    - name: Generate Report
+      run: |
+        python3 scripts/generate_report.py \
+          --out docs/metrics/latest_report.md \
+          --json docs/metrics/latest_summary.json
+
+    - name: Performance Regression Gate
+      # Fails CI if any gated benchmark regresses > 5% on p99.
+      # --noise-floor 2.0 prevents flapping on measurement jitter in VMs.
+      run: |
+        python3 scripts/check_regression.py \
+          --threshold 5.0 \
+          --metric p99_ns \
+          --noise-floor 2.0
+
+    - name: Upload Benchmark Artifacts
+      uses: actions/upload-artifact@v4
+      if: always()  # Upload even on regression failure for diagnosis
+      with:
+        name: benchmark-results-${{ github.sha }}
+        path: |
+          docs/metrics/regression_history.jsonl
+          docs/metrics/latest_report.md
+          docs/metrics/latest_summary.json
+        retention-days: 30
+
+    - name: Post Report to PR
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          const path = 'docs/metrics/latest_report.md';
+          if (fs.existsSync(path)) {
+            const body = fs.readFileSync(path, 'utf8').slice(0, 60000); // GH comment limit
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## 📊 Benchmark Report\n\n${body}`,
+            });
+          }

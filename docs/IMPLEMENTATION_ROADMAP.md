@@ -1,7 +1,7 @@
 # HFT Exchange Engine: Implementation Roadmap
 
 > [!WARNING]
-> **COMPLETED / DEPRECATED**: This foundational roadmap tracks the initial prototyping phases of the engine. The engine has since achieved strict production-readiness, completing all foundational PRs. The architecture is now heavily optimized, multi-threaded, and fully modularized under the `core/` directory. Please refer to `README.md`, `docs/protocols.md`, and `docs/recovery_architecture.md` for current documentation.
+> **COMPLETED / DEPRECATED**: This foundational roadmap tracks the initial prototyping phases of the engine. The engine has since achieved strict production-readiness, completing all foundational PRs. The architecture is now heavily optimized, multi-threaded, and fully modularized under the `include/hft/` directory. Please refer to `README.md`, `docs/protocols.md`, and `docs/recovery_architecture.md` for current documentation.
 
 This roadmap breaks down the architectural vision into atomic, independently testable Pull Requests (PRs). Dependencies flow top-to-bottom to ensure zero refactoring of downstream components.
 
@@ -22,7 +22,7 @@ This roadmap breaks down the architectural vision into atomic, independently tes
 
 ## PR 2: Core Memory Management (Allocators)
 *   **Goal:** Implement zero-allocation steady state primitives.
-*   **Files Modified:** `core/allocator.hpp`, `tests/test_allocator.cpp`, `benchmarks/bench_allocator.cpp`
+*   **Files Modified:** `include/hft/utils/allocator.hpp`, `tests/unit/test_allocator.cpp`, `benchmarks/micro/bench_allocator.cpp`
 *   **Implementation Steps:**
     1. Implement `ArenaAllocator` utilizing `mmap` with `MAP_HUGETLB` (Linux) and `VirtualAlloc` (Windows).
     2. Implement `SlabAllocator` for O(1) fixed-size allocations via a free-list.
@@ -34,7 +34,7 @@ This roadmap breaks down the architectural vision into atomic, independently tes
 
 ## PR 3: Lock-Free IPC (SPSC Queue)
 *   **Goal:** Implement a wait-free ring buffer for thread communication to replace `std::mutex`.
-*   **Files Modified:** `core/spsc_queue.hpp`, `tests/test_spsc.cpp`, `benchmarks/bench_spsc.cpp`
+*   **Files Modified:** `include/hft/net/spsc_queue.hpp`, `tests/unit/test_spsc.cpp`, `benchmarks/micro/bench_spsc.cpp`
 *   **Implementation Steps:**
     1. Define `SPSCRingBuffer` with power-of-2 capacity (for bitwise modulo).
     2. Implement `std::memory_order_release` and `acquire` barriers.
@@ -47,7 +47,7 @@ This roadmap breaks down the architectural vision into atomic, independently tes
 
 ## PR 4: O(1) Order Book Data Structures
 *   **Goal:** Create cache-aligned, pointer-free (intrusive) structures for price levels and orders.
-*   **Files Modified:** `core/order_book_types.hpp`, `tests/test_order_book_types.cpp`
+*   **Files Modified:** `include/hft/matcher/order_book_types.hpp`, `tests/unit/test_order_book_types.cpp`
 *   **Implementation Steps:**
     1. Define `alignas(32) Order` with intrusive `next`/`prev` pointers.
     2. Define `alignas(64) PriceLevel` containing head/tail and aggregated volume.
@@ -60,7 +60,7 @@ This roadmap breaks down the architectural vision into atomic, independently tes
 
 ## PR 5: Deterministic Matching Engine Core
 *   **Goal:** Single-threaded state machine using the core structures.
-*   **Files Modified:** `core/matcher.hpp`, `core/matcher.cpp`, `tests/test_matcher.cpp`
+*   **Files Modified:** `include/hft/matcher/matcher.hpp`, `tests/unit/test_matcher.cpp`
 *   **Implementation Steps:**
     1. Implement logic for `ProcessLimitOrder`, `ProcessCancel`, `ProcessModify`.
     2. Wire the `SlabAllocator` to the matcher for order generation.

@@ -1,0 +1,353 @@
+[
+  {
+    "name": "bench_allocator",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_branch",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_integrity",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_itch",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_numa",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_order_book",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_orderbook",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_ouch",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_prefetch",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_publisher",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_recovery",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_replay",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_risk",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_session",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_simd",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_snapshot",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_soupbintcp",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_spin",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_tlb",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_validator",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_wal",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_persistence",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_simulator",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_soak",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_workload",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_longduration",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_e2e_pipeline",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_order_mix",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_symbol_scaling",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_depth_scaling",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_wal_detailed",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_snapshot_detailed",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_recovery_detailed",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_network_proto",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_cache_behavior",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_thread_scaling",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_failure_recovery",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_differential",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  },
+  {
+    "name": "bench_regression_runner",
+    "status": "FAIL",
+    "duration_s": 0.0,
+    "exit_code": -1,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Build prerequisite failed"
+  }
+]

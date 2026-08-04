@@ -45,7 +45,8 @@ int main() {{
 """
 
 def generate_cpp():
-    includes = "\\n".join([f'#include "../core/{h}"' for h in HEADERS])
+    includes = """#include "../include/hft/net/spsc_queue.hpp"
+#include "../include/hft/matcher/order_book.hpp\""""
     return CPP_TEMPLATE.format(includes=includes)
 
 def analyze_layout(output):

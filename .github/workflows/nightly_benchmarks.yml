@@ -25,7 +25,7 @@ jobs:
 
     - name: Setup Brendan Gregg FlameGraph Toolkit
       run: |
-        bash performance/scripts/setup_profiler.sh
+        bash scripts/setup_profiler.sh
 
     - name: Configure CMake
       run: |
@@ -35,18 +35,17 @@ jobs:
 
     - name: Build Benchmark Suite
       run: |
-        cd build
-        make bench_suite -j$(nproc)
+        cmake --build build -j$(nproc)
 
     - name: Execute Profiling Pipeline
       run: |
-        bash performance/scripts/run_profiling.sh
+        bash scripts/run_profiling.sh
 
     - name: Upload Profiling Artifacts
       uses: actions/upload-artifact@v3
       with:
         name: nightly-flamegraphs
         path: |
-          performance/reports/benchmark_flamegraph.svg
-          performance/reports/hotspot_analysis.txt
+          reports/benchmark_flamegraph.svg
+          reports/hotspot_analysis.txt
         retention-days: 14

@@ -19,11 +19,11 @@ jobs:
         sudo apt-get install -y build-essential cmake
 
     - name: Configure CMake
-      run: cmake -S core -B core/build -DCMAKE_BUILD_TYPE=Release
+      run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 
     - name: Build
-      run: cmake --build core/build -j $(nproc)
+      run: cmake --build build -j $(nproc)
 
     - name: Run Tests
-      working-directory: core/build
+      working-directory: build
       run: ctest --output-on-failure -j $(nproc)

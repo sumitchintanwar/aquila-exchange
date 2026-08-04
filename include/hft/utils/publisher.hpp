@@ -22,7 +22,7 @@ public:
         AddOrder msg{};
         msg.header.length = itch_bswap_32(sizeof(AddOrder) - sizeof(MessageHeader));
         msg.header.type = 'A';
-        set_order_ref_num(&msg, order_ref_num);
+        set_order_ref_num(&msg, ref_num);
         std::memcpy(msg.stock, "AAPL    ", 8); // Example padding
         msg.side = side;
         msg.shares = itch_bswap_32(shares);

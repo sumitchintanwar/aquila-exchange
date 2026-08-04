@@ -83,16 +83,16 @@ def main():
     project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
     if args.command == 'benchmark':
-        if not args.json: print(f"Compiling and running bench_{args.target}.cpp...")
-        compile_cmd = ["g++", "-O3", "-march=native", "-std=c++20", f"core/bench_{args.target}.cpp", "-o", "bench.exe"]
+        if not args.json: print(f"Compiling and running bench_{args.target}...")
+        compile_cmd = ["cmake", "--build", "build", "--target", f"bench_{args.target}"]
         run_command(compile_cmd, json_output=False)
-        run_command([".\\bench.exe"], json_output=args.json, parse_func=parse_benchmark)
+        run_command([f"./build/benchmarks/bench_{args.target}"], json_output=args.json, parse_func=parse_benchmark)
         
     elif args.command == 'simulate':
-        if not args.json: print("Compiling and running bench_simulator.cpp...")
-        compile_cmd = ["g++", "-O3", "-march=native", "-std=c++20", "core/bench_simulator.cpp", "-o", "simulator.exe"]
+        if not args.json: print("Compiling and running bench_simulator...")
+        compile_cmd = ["cmake", "--build", "build", "--target", "bench_simulator"]
         run_command(compile_cmd, json_output=False)
-        run_command([".\\simulator.exe"], json_output=args.json, parse_func=parse_benchmark)
+        run_command(["./build/benchmarks/bench_simulator"], json_output=args.json, parse_func=parse_benchmark)
 
     elif args.command == 'dashboard':
         run_command([sys.executable, "scripts/dashboard.py"], json_output=args.json)
@@ -104,10 +104,10 @@ def main():
         run_command([sys.executable, "scripts/recommender.py"], json_output=args.json)
         
     elif args.command == 'generate':
-        if not args.json: print("Compiling and running bench_workload.cpp...")
-        compile_cmd = ["g++", "-O3", "-march=native", "-std=c++20", "core/bench_workload.cpp", "-o", "workload.exe"]
+        if not args.json: print("Compiling and running bench_workload...")
+        compile_cmd = ["cmake", "--build", "build", "--target", "bench_workload"]
         run_command(compile_cmd, json_output=False)
-        run_command([".\\workload.exe"], json_output=args.json)
+        run_command(["./build/benchmarks/bench_workload"], json_output=args.json)
 
     else:
         # Mock responses for placeholders

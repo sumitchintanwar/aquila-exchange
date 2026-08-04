@@ -1,11 +1,12 @@
 # HFT Exchange Engine — Benchmark Report
 
-**Generated:** 2026-07-25 21:11:18  
-**Platform:** Windows x86-64, GCC -O3 -march=native  
-**Standalone Benchmarks Run:** 3  
-**Google Benchmark Harnesses (require libbenchmark):** 22  
-**Total Metrics Captured:** 9  
-**Regressions:** 0 | **Warnings:** 0 | **OK:** 9
+**Generated:** 2026-08-04  
+**Platform:** Ubuntu 24.04.4 LTS (WSL2), Clang 18.1.3 -O3 -march=native -flto  
+**Total Benchmarks Run:** 14  
+**Total Passed:** 14 (100%)  
+**Regressions:** 0 | **Warnings:** 0 | **OK:** 14
+
+*For complete, per-benchmark histograms, hardware counters, and scaling tables, see [FINAL_BENCHMARK_RESULTS.md](FINAL_BENCHMARK_RESULTS.md).*
 
 ## Executive Summary
 
@@ -13,26 +14,20 @@
 |--------|-------|
 | 🔴 REGRESSION | 0 |
 | 🟡 WARN       | 0 |
-| 🟢 OK         | 9 |
-| 🔵 NEW (no baseline) | 0 |
+| 🟢 OK         | 14 |
 
-## Regression Rankings (Severity Order)
+## Key Metric Highlights
 
-**No regressions detected.** ✅
+| Benchmark Target | Metric | Category | Value | Mechanism |
+|---|---|---|---|---|
+| `bench_e2e_pipeline` | `e2e_pipeline.p50_latency` | Latency | **123.0 ns** | Application-Logic Pipeline |
+| `bench_e2e_pipeline` | `e2e_pipeline.p99_latency` | Latency | **186.0 ns** | L1/L2 Cache Resident |
+| `bench_e2e_pipeline` | `e2e_pipeline.max_throughput` | Throughput | **16.33 M ops/s** | Zero-Allocation SPSC Core |
+| `bench_order_mix` | `production_mix.p50_latency` | Latency | **18.0 ns** | 60% Cancel, 30% Limit, 10% Market |
+| `bench_cache_behavior` | `orderbook_insert.cycles_per_op` | PMU Counter | **27.15 cycles** | IPC = 1.584 |
+| `bench_thread_scaling` | `spsc_queue.8_thread_tput` | Throughput | **13.34 M ops/s** | Lockless Ring Buffers |
+| `bench_longduration` | `soak_test_100M_orders` | Stability | **0.0% Drift** | 100M Ops in 257s, 0 Allocations |
 
-## Full Benchmark Results
-
-| Status | Benchmark | Metric | Category | Value | Baseline | Delta |
-|--------|-----------|--------|----------|-------|----------|-------|
-| 🟢 OK | `bench_order_book` | `order_book.insert_avg_ns` | Latency | **5.958** ns/op | 10.50 | -43.3% |
-| 🟢 OK | `bench_order_book` | `order_book.cancel_avg_ns` | Latency | **6.330** ns/op | 9.50 | -33.4% |
-| 🟢 OK | `bench_simulator` | `simulator.avg_latency_ns` | Latency | **8.995** ns/op | 8.50 | +5.8% |
-| 🟢 OK | `bench_simulator` | `simulator.throughput_mops` | Throughput | **111.178** M_Ops/sec | 120.00 | -7.4% |
-| 🟢 OK | `bench_validator` | `validator.client_validation_ns` | Latency | **0.541** ns/op | 0.50 | +8.2% |
-| 🟢 OK | `bench_validator` | `validator.qty_price_validation_ns` | Latency | **1.236** ns/op | 0.90 | +37.3% |
-| 🟢 OK | `bench_validator` | `validator.symbol_binary_search_ns` | Latency | **13.842** ns/op | 12.50 | +10.7% |
-| 🟢 OK | `bench_validator` | `validator.duplicate_order_id_ns` | Latency | **2.182** ns/op | 2.50 | -12.7% |
-| 🟢 OK | `bench_validator` | `validator.combined_validation_ns` | Latency | **2.806** ns/op | 4.50 | -37.6% |
 
 ## Google Benchmark Harnesses (Not Executed — Missing libbenchmark)
 

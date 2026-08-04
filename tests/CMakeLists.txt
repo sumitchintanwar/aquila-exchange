@@ -1,5 +1,10 @@
 # tests/CMakeLists.txt
 
+set(FUZZ_TESTS
+    fuzz_framer
+    fuzz_engine
+)
+
 set(UNIT_TESTS
     test_integrity
     test_itch
@@ -48,4 +53,19 @@ foreach(TEST_NAME IN LISTS CHAOS_TESTS)
     add_executable(${TEST_NAME} chaos/${TEST_NAME}.cpp)
     target_link_libraries(${TEST_NAME} PRIVATE core_lib)
     add_test(NAME chaos_${TEST_NAME} COMMAND ${TEST_NAME})
+endforeach()
+
+set(FUZZ_TESTS
+    fuzz_framer
+    fuzz_engine
+)
+
+foreach(TEST_NAME IN LISTS FUZZ_TESTS)
+    add_executable(${TEST_NAME} support/${TEST_NAME}.cpp)
+    target_link_libraries(${TEST_NAME} PRIVATE core_lib)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        target_compile_options(${TEST_NAME} PRIVATE -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer)
+        target_link_options(${TEST_NAME} PRIVATE -fsanitize=fuzzer,address,undefined)
+        target_compile_definitions(${TEST_NAME} PRIVATE LIBFUZZER_ENABLED)
+    endif()
 endforeach()

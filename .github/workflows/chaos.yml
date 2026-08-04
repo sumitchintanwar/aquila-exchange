@@ -19,18 +19,16 @@ jobs:
 
     - name: Compile Chaos Suite
       run: |
-        mkdir -p build && cd build
-        cmake ..
-        make test_chaos_storage test_crash_recovery -j$(nproc)
+        cmake -B build -DCMAKE_BUILD_TYPE=Release
+        cmake --build build --target test_chaos_storage test_crash_recovery -j$(nproc)
 
     - name: Execute Failure Injection Framework
       run: |
-        cd build
-        ./test_chaos_storage --gtest_output="json:chaos_results.json"
-        ./test_crash_recovery
+        ./build/tests/test_chaos_storage > build/chaos_results.txt
+        ./build/tests/test_crash_recovery
 
     - name: Generate Chaos Summary Report
       if: always()
       run: |
-        python3 scripts/generate_chaos_report.py build/chaos_results.json > chaos_summary.md
+        python3 scripts/generate_chaos_report.py build/chaos_results.txt > chaos_summary.md
         cat chaos_summary.md

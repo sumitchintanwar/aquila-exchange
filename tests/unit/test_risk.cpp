@@ -21,7 +21,7 @@ struct RiskGatewayTestContext {
         profile.max_net_long_position = 50000;
         profile.max_net_short_position = 50000;
         profile.current_position = 0;
-        profile.authorized_symbols[symbol_id] = true;
+        gateway.get_profile_cold(client_id).authorized_symbols[symbol_id] = true;
 
         // Setup Rate Limiter (100 orders per second)
         // Clock freq = 1,000,000 ticks per second

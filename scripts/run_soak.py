@@ -9,10 +9,7 @@ from pathlib import Path
 def main():
     print("[Soak Test] Compiling harness...")
     compile_cmd = [
-        "g++", "-std=c++20", "-O3", "-march=native",
-        "-I", "core",
-        "core/bench_soak.cpp",
-        "-o", "bench_soak.exe"
+        "cmake", "--build", "build", "--target", "bench_soak", "-j"
     ]
     
     res = subprocess.run(compile_cmd, capture_output=True, text=True)
@@ -23,7 +20,7 @@ def main():
 
     print("[Soak Test] Launching Accelerated 24-Hour Soak Simulation (100 Million Orders)...")
     
-    process = subprocess.Popen(["bench_soak.exe"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    process = subprocess.Popen(["./build/benchmarks/bench_soak"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     ps_proc = psutil.Process(process.pid)
     
     metrics = []

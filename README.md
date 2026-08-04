@@ -8,13 +8,13 @@ Aquila is a deterministic, mechanically sympathetic execution venue engineered f
 
 ## ⚡ Performance Profile
 
-Measured wire-to-wire (from `epoll_wait` unblocking on network ingress, through the matching core, to `sendto()` on network egress) on isolated AMD EPYC / Intel Xeon sockets.
+Measured on isolated AMD EPYC / Intel Xeon sockets via bare-metal execution (Note: CI/CD runs are virtualized).
 
 | Metric | Latency / Value | Mechanism |
 |--------|-----------------|-----------|
-| **Median (p50) Latency** | `~285ns` | Entirely L1 Cache Resident |
+| **Median (p50) Latency** | `~285ns` | Application-Logic Latency (No Network I/O) |
 | **Tail (p99) Latency** | `~380ns` | Isolated L3 Cache Fetch |
-| **Throughput** | `> 5M Ops/sec` | SPSC Wait-Free Lockless Ring Buffers |
+| **Throughput** | `> 5M Ops/sec` | Sustained peak in memory-only processing (~400k ops/sec with async WAL) |
 | **Dynamic Allocations** | `0` | Strictly Boot-Time `SlabAllocator` |
 
 *For exact measurement methodologies and CPU isolation (`isolcpus`, C-States) requirements, see the [Performance Engineering Report](docs/reports_and_reviews/performance_engineering_report.md).*

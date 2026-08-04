@@ -1,0 +1,19 @@
+{
+  "cpu_model": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "microarch": "Unknown",
+  "logical_cpus": 8,
+  "physical_cores": 8,
+  "smt": "Unknown",
+  "base_freq_ghz": 0.0,
+  "freq_governor": "Unknown",
+  "numa": "Unknown",
+  "hugepages": "Unknown",
+  "kernel": "10",
+  "os": "Windows 10.0.26200",
+  "compiler": "clang++ (expected)",
+  "compiler_flags": "-O3 -march=native",
+  "cpp_std": "C++20",
+  "ts": "2026-07-25T20:59:52.877536Z",
+  "commit": "unknown",
+  "branch": "unknown"
+}

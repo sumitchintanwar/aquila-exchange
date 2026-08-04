@@ -8,21 +8,23 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Install Clang & libFuzzer
-        run: sudo apt-get update && sudo apt-get install -y clang libfuzzer-12-dev
+      - name: Install Dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake clang
 
-      - name: Build Framer Fuzzer
-        run: |
-          mkdir -p build/fuzz_corpus_framer
-          clang++ -O2 -std=c++20 -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer core/fuzz_framer.cpp -o build/framer_fuzzer
+      - name: Configure CMake
+        env:
+          CXX: clang++
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
 
-      - name: Build Engine Fuzzer
-        run: |
-          mkdir -p build/fuzz_corpus_engine
-          clang++ -O2 -std=c++20 -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer core/fuzz_engine.cpp -o build/engine_fuzzer
+      - name: Build Fuzzers
+        run: cmake --build build --target fuzz_framer fuzz_engine -j$(nproc)
 
       - name: Run Framer Fuzzer (Bounded 30 Seconds)
-        run: ./build/framer_fuzzer ./build/fuzz_corpus_framer -max_total_time=30
+        run: |
+          mkdir -p build/fuzz_corpus_framer
+          ./build/tests/fuzz_framer ./build/fuzz_corpus_framer -max_total_time=30
 
       - name: Run Engine Fuzzer (Bounded 30 Seconds)
-        run: ./build/engine_fuzzer ./build/fuzz_corpus_engine -max_total_time=30
+        run: |
+          mkdir -p build/fuzz_corpus_engine
+          ./build/tests/fuzz_engine ./build/fuzz_corpus_engine -max_total_time=30
